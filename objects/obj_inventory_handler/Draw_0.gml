@@ -52,15 +52,16 @@ if astate {
 		switch othermenu {
 			case Pause_Options.ITEM:
 				draw_set_colour(c_white)
-				draw_rectangle(95*2+cx,16*2+cy,600+cx,465+cy,false)
+				var xer = 550
+				draw_rectangle(95*2+cx,16*2+cy,xer+cx,465+cy,false)
 				draw_set_colour(c_black)
-				draw_rectangle(98*2+cx,19*2+cy,594+cx,459+cy,false)
+				draw_rectangle(98*2+cx,19*2+cy,(xer-6)+cx,459+cy,false)
 				draw_set_colour(c_white)
 				draw_sprite_ext(
 					spr_small_heart,
 					0,
-					98*2+30,
-					75+(othermenu_i*30),
+					98*2+30+cx,
+					(75+(othermenu_i*30))+cy,
 					1,
 					1,
 					0,
