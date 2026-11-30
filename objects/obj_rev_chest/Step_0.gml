@@ -17,7 +17,7 @@ if !z {
 }
 if con == floor(con) && con < len(global.msg){
 	if len(awards) > 0 {
-		if awards[con] != none {
+		if awards[con] != none && len(global.player_items) <= MaxItems {
 			array_push(global.player_items,awards[con])
 		}
 	}

@@ -7,9 +7,9 @@ if global.interacted_x {
 		global.interacted_c = true
 		othermenu_i = 0
 	}
-	if first_menu {
+	if !first_menu {
 		if !itemselop {
-			first_menu = false
+			first_menu = true
 		}
 		else if itemselop {
 			itemselop = false
@@ -120,6 +120,7 @@ if astate {
 							othermenu = Pause_Options.NOONE
 							othermenu_i = 0
 							astate = false
+							
 							instance_create(0,0,obj_drawer)
 							array_delete(global.player_items,othermenu_i,1)
 							break
@@ -135,11 +136,26 @@ if astate {
 							instance_create(0,0,obj_drawer)
 							snd_play(snd_select,1.2)
 							break
+						case Pause_ItemOptions.DROP:
+							for (var i = 0; i < len(global.player_items[othermenu_i].description[2]); i++) {
+								global.msg[i] = global.player_items[othermenu_i].description[2][i]
+							}
+							scr_normaltextoffset()
+							first_menu = true
+							othermenu = Pause_Options.NOONE
+							othermenu_i = 0
+							astate = false
+							instance_create(0,0,obj_drawer)
+							snd_play(snd_select,1.2)
+							array_delete(global.player_items,othermenu_i,1)
+							break
 						default:
 							c_error("son")
 							break
 					}
-					
+				
+					itemselop = false
+					itemop = Pause_ItemOptions.USE
 				}
 				else {
 					itemselop = true

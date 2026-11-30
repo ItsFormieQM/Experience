@@ -158,6 +158,7 @@ function scr_init(){
 	#macro player obj_mainchara
 	#macro fnt_battlehp_normal global.fonts[0]
 	#macro ispconstant 0.166666666666666666
+	#macro MaxItems 10
 	#endregion
 	
 	#region Enums
