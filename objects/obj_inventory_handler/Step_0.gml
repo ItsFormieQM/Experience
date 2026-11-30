@@ -32,6 +32,8 @@ if global.interacted_c {
 		snd_play(snd_menu_move,1.2)
 		first_menu = true
 	}
+	itemselop = false
+	itemop = Pause_ItemOptions.USE
 }
 if astate {
 	

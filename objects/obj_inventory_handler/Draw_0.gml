@@ -73,7 +73,7 @@ if astate {
 							draw_sprite(
 								spr_small_heart,
 								0,
-								116*2+((48*2)*itemop)-10,
+								116*2+((48*2)*itemop)-10+cx,
 								170*2+cy+yer+sprite_get_height(spr_small_heart)
 							)
 							break
@@ -81,7 +81,7 @@ if astate {
 							draw_sprite(
 								spr_small_heart,
 								0,
-								116*2+((48*2)*Pause_ItemOptions.INFO)-10,
+								116*2+((48*2)*Pause_ItemOptions.INFO)-10+cx,
 								170*2+cy+yer+sprite_get_height(spr_small_heart)
 							)
 							break
@@ -89,7 +89,7 @@ if astate {
 							draw_sprite(
 								spr_small_heart,
 								0,
-								116*2+((48*2)*Pause_ItemOptions.DROP)+10,
+								116*2+((48*2)*Pause_ItemOptions.DROP)+10+cx,
 								170*2+cy+yer+sprite_get_height(spr_small_heart)
 							)
 							break
