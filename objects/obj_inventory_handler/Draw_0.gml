@@ -1,3 +1,4 @@
+
 if astate {
 	var sett = draw_get_settings()
 	var cx = camx_ab
@@ -57,21 +58,63 @@ if astate {
 				draw_set_colour(c_black)
 				draw_rectangle(98*2+cx,19*2+cy,(xer-6)+cx,459+cy,false)
 				draw_set_colour(c_white)
-				draw_sprite_ext(
-					spr_small_heart,
-					0,
-					98*2+30+cx,
-					(75+(othermenu_i*30))+cy,
-					1,
-					1,
-					0,
-					c_white,
-					1
-				)
+				
 				for (var i = 0; i < len(global.player_items); i++) {
 					draw_text(98*2+cx+50,(19*2+cy+20)+(i*30),global.player_items[i].name)
 				}
+				var yer = 75
+				xer = 8
+				draw_text(116*2+cx+xer,170*2+cy+yer,"USE")
+				draw_text(116*2 + cx + 48*2+xer, 170*2+cy+yer,"INFO")
+				draw_text(116*2+cx+105*2+xer,170*2+cy+yer,"DROP")
+				if itemselop {
+					switch itemop {
+						case Pause_ItemOptions.USE:
+							draw_sprite(
+								spr_small_heart,
+								0,
+								116*2+((48*2)*itemop)-10,
+								170*2+cy+yer+sprite_get_height(spr_small_heart)
+							)
+							break
+						case Pause_ItemOptions.INFO:
+							draw_sprite(
+								spr_small_heart,
+								0,
+								116*2+((48*2)*Pause_ItemOptions.INFO)-10,
+								170*2+cy+yer+sprite_get_height(spr_small_heart)
+							)
+							break
+						case Pause_ItemOptions.DROP:
+							draw_sprite(
+								spr_small_heart,
+								0,
+								116*2+((48*2)*Pause_ItemOptions.DROP)+10,
+								170*2+cy+yer+sprite_get_height(spr_small_heart)
+							)
+							break
+						default:
+							c_error("sonion")
+							break
+					}
+					
+				}
+				else {
+					draw_sprite_ext(
+						spr_small_heart,
+						0,
+						98*2+30+cx,
+						(75+(othermenu_i*30))+cy,
+						1,
+						1,
+						0,
+						c_white,
+						1
+					)
+				}
 				break
+			case Pause_Options.STAT:
+				
 			default:
 				break
 		}

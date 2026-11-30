@@ -23,6 +23,15 @@ function is_dreamworld() {
 	return false
 }
 function c_error(str,_continue = false) {
+	if _continue {
+		instance_create(0,0,obj_cerror_handler)
+		sdm("---(OPTIONAL) LOGIC ERROR---")
+		sdm("")
+		sdm(str)
+		sdm("")
+		sdm("----------------------------")
+		return
+	}
 	show_error(str,false)
 }
 function overflow_safe(variable,overflownum,underflownum,overflownumset,underflownumset) {

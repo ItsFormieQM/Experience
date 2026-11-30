@@ -7,10 +7,17 @@ if global.interacted_x {
 		global.interacted_c = true
 		othermenu_i = 0
 	}
-	if !first_menu {
-		first_menu = true
-		othermenu = Pause_Options.NOONE
+	if first_menu {
+		if !itemselop {
+			first_menu = false
+		}
+		else if itemselop {
+			itemselop = false
+			itemop = Pause_ItemOptions.USE
+		}
 	}
+	
+	
 }
 if global.interacted_c {
 	if !astate && !global.canmove {
@@ -65,34 +72,80 @@ if astate {
 	else {
 		if othermenu == Pause_Options.ITEM {
 			if len(global.player_items) > 1 {
-				if global.w_press {
-					othermenu_i--
-					if othermenu_i < 0{
-						othermenu_i = len(global.player_items)-1
+				if !itemselop {
+					if global.w_press {
+						othermenu_i--
+						if othermenu_i < 0{
+							othermenu_i = len(global.player_items)-1
+						}
+						snd_play(snd_menu_move,1.2)
 					}
-					snd_play(snd_menu_move,1.2)
+					else if global.s_press {
+						othermenu_i++
+						if othermenu_i >= len(global.player_items) {
+							othermenu_i = 0
+						}
+						snd_play(snd_menu_move,1.2)
+					}
 				}
-				else if global.s_press {
-					othermenu_i++
-					if othermenu_i >= len(global.player_items) {
-						othermenu_i = 0
+			}
+			if len(global.player_items) > 0 {
+				if true {
+					if global.a_press {
+						itemop--
+						if itemop < 0 {
+							itemop = Pause_ItemOptions.COUNT-1
+						}	
+						snd_play(snd_menu_move,1.2)
 					}
-					snd_play(snd_menu_move,1.2)
+					else if global.d_press {
+						itemop++
+						if itemop >= Pause_ItemOptions.COUNT {
+							itemop = 0
+						}
+						snd_play(snd_menu_move,1.2)
+					}
 				}
 			}
 			if global.interacted {
-				for (var i = 0; i < len(global.player_items[othermenu_i].description); i++) {
-					global.msg[i] = global.player_items[othermenu_i].description[i]
+				if itemselop {
+					switch itemop {
+						case Pause_ItemOptions.USE:
+							for (var i = 0; i < len(global.player_items[othermenu_i].description[0]); i++) {
+								global.msg[i] = global.player_items[othermenu_i].description[0][i]
+							}
+							script_execute_ext(asset_get_index(global.player_items[othermenu_i].exec),global.player_items[othermenu_i].args)
+							scr_normaltextoffset()
+							first_menu = true
+							othermenu = Pause_Options.NOONE
+							othermenu_i = 0
+							astate = false
+							instance_create(0,0,obj_drawer)
+							array_delete(global.player_items,othermenu_i,1)
+							break
+						case Pause_ItemOptions.INFO:
+							for (var i = 0; i < len(global.player_items[othermenu_i].description[1]); i++) {
+								global.msg[i] = global.player_items[othermenu_i].description[1][i]
+							}
+							scr_normaltextoffset()
+							first_menu = true
+							othermenu = Pause_Options.NOONE
+							othermenu_i = 0
+							astate = false
+							instance_create(0,0,obj_drawer)
+							snd_play(snd_select,1.2)
+							break
+						default:
+							c_error("son")
+							break
+					}
+					
 				}
-				
-				script_execute_ext(asset_get_index(global.player_items[othermenu_i].exec),global.player_items[othermenu_i].args)
-				scr_normaltextoffset()
-				first_menu = true
-				othermenu = Pause_Options.NOONE
-				othermenu_i = 0
-				astate = false
-				instance_create(0,0,obj_drawer)
-				array_delete(global.player_items,othermenu_i,1)
+				else {
+					itemselop = true
+					itemop = Pause_ItemOptions.USE
+					snd_play(snd_select,1.2)
+				}
 			}
 		}
 	}

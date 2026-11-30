@@ -103,7 +103,15 @@ function scr_load(){
 		if file_exists(sjson) {
 			var jbuffer = buffer_load(sjson)
 			var content = buffer_read(jbuffer,buffer_string)
-			global.player_items = json_parse(content)
+			try {
+				
+				global.player_items = json_parse(content)
+				
+			}
+			catch (ex) {
+				
+			}
+			
 			buffer_delete(jbuffer)
 		}
 		instance_create(obj_mainchara.x,obj_mainchara.y,obj_warp, {target_marker_slot: wm_slot, target_room: rm, is_onload: true})

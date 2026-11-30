@@ -153,6 +153,7 @@
     {"id":{"name":"obj_bullet_israel_whole","path":"objects/obj_bullet_israel_whole/obj_bullet_israel_whole.yy",},},
     {"id":{"name":"obj_camera","path":"objects/obj_camera/obj_camera.yy",},},
     {"id":{"name":"obj_carrybird","path":"objects/obj_carrybird/obj_carrybird.yy",},},
+    {"id":{"name":"obj_cerror_handler","path":"objects/obj_cerror_handler/obj_cerror_handler.yy",},},
     {"id":{"name":"obj_choicer","path":"objects/obj_choicer/obj_choicer.yy",},},
     {"id":{"name":"obj_classroom_desk_ph","path":"objects/obj_classroom_desk_ph/obj_classroom_desk_ph.yy",},},
     {"id":{"name":"obj_console","path":"objects/obj_console/obj_console.yy",},},

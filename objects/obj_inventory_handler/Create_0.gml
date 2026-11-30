@@ -5,10 +5,18 @@ first_menu = false
 othermenu = Pause_Options.NOONE
 othermenu_i = 0
 itemlen = 10
+itemselop = false
+itemop = Pause_ItemOptions.USE
 enum Pause_Options {
 	NOONE = -1,
 	ITEM,
 	STAT,
 	CELL,
 	SETT
+}
+enum Pause_ItemOptions {
+	USE,
+	INFO,
+	DROP,
+	COUNT,
 }
