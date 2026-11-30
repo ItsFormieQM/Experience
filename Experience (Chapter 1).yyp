@@ -484,6 +484,7 @@
     {"id":{"name":"snd_break","path":"sounds/snd_break/snd_break.yy",},},
     {"id":{"name":"snd_break2","path":"sounds/snd_break2/snd_break2.yy",},},
     {"id":{"name":"snd_bstart","path":"sounds/snd_bstart/snd_bstart.yy",},},
+    {"id":{"name":"snd_cardrive","path":"sounds/snd_cardrive/snd_cardrive.yy",},},
     {"id":{"name":"snd_change","path":"sounds/snd_change/snd_change.yy",},},
     {"id":{"name":"snd_critswing","path":"sounds/snd_critswing/snd_critswing.yy",},},
     {"id":{"name":"snd_damage","path":"sounds/snd_damage/snd_damage.yy",},},
