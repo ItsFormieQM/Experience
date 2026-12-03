@@ -6,3 +6,4 @@ if !variable_instance_exists(id,"spawned") {
 }
 sdm($"Deltatime: {global.deltatime}")
 spawned = true
+skiptimer = 0

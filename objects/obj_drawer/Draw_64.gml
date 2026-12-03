@@ -4,15 +4,7 @@ if !string_ends_with(test_string,"/E") {
 }
 if !global.setting_profanity {
 	checkedforswear = true
-	test_string = string_replace_all(test_string,"fuck","hell")
-	test_string = string_replace_all(test_string,"son","damn")
-	test_string = string_replace_all(test_string,"dumbass","idiot")
-	test_string = string_replace_all(test_string,"FUCK","HELL")
-	test_string = string_replace_all(test_string,"son","DAMN")
-	test_string = string_replace_all(test_string,"DUMBASS","IDIOT")
-	test_string = string_replace_all(test_string,"Fuck","Hell")
-	test_string = string_replace_all(test_string,"son","Damn")
-	test_string = string_replace_all(test_string,"Dumbass","Idiot")
+	test_string = scr_profanity_replace(test_string)
 }
 if string_length(test_string) <= 0 {
 	instance_destroy()
@@ -51,431 +43,827 @@ if buffer {
 	buffer = false
 	timer = delay
 }
-
-if timer / global.deltatime >= delay && !stop_draw {
-	index++
+if global.held_c {
+	interacted = true
+}
+if global.held_c || global.interacted_x {
 	
-	if string_char_at(test_string, index) == "/" {
-		if string_char_at(test_string,index+1) == "S" {
-			if string_canbe_int(string_char_at(test_string,index+2)) &&
-				string_canbe_int(string_char_at(test_string,index+3)) && 
-				string_canbe_int(string_char_at(test_string,index+4)) {
-				var cmp = floor(real(string_char_at(test_string,index+2) +
-							string_char_at(test_string,index+3) +
-							string_char_at(test_string,index+4)
-						))
-				
-				
-				switch cmp {
-					case 0:
-						snd_play(snd_phonecall,1.1)
-						//audio_play_sound(snd_phonecall,91,false)
-						break
-					default:
-						break
-				
-				}
-				index += 5
-			}
-		
-		}
-		else if string_char_at(test_string,index+1) == "H" {
-			halt = true
-			index += 2
-		}
-		else if string_char_at(test_string,index+1) == "R" {
-			halt = false
-			index += 2
-		}
-		else if string_char_at(test_string,index + 1) == "C" {
-			is_choicer = true
-		}
-		else if string_char_at(test_string, index + 1) == "S" {
-			index += 2
-			skippable = true
-		}
-		else if string_char_at(test_string, index + 1) == "E" {
-			stop_draw = true
-			stop_snd = true
-			paused = true
-			if !is_choicer
-				alarm[0] = 10
-			else {
-				skippable = true
-			}
-			index += 2
-		}
-	}
+	while !stop_draw {
+		index++
 	
-	if string_char_at(test_string,index) == "\\" {
-		if string_char_at(test_string,index+1) == "E"{
-			if string_canbe_int(string_char_at(test_string,index+2)) &&
-				string_canbe_int(string_char_at(test_string,index+3)) &&
-				string_canbe_int(string_char_at(test_string,index+4)) {
-					while true {
-						var cmp = real(string_char_at(test_string,index+2) +
-										string_char_at(test_string,index+3) +
-										string_char_at(test_string,index+4)
-								)
-						with global.facechoice {
-							image_index = cmp
-						}
-						test_string = string_delete(test_string,index,5)
-						
-						break
-						
-					}
-					
-				}
-		}
-	}
-	if string_char_at(test_string, index) == "#" {
-		// Give points
-		if string_char_at(test_string, index+1) == "E" {
-			if string_canbe_int(string_char_at(test_string, index+2)) &&
-				string_canbe_int(string_char_at(test_string, index+3)) &&
-				string_canbe_int(string_char_at(test_string, index+4)){
-					var expression = string_copy(test_string,index+2,3)
-					expression = real(expression)
-					
-					with global.facechoice {
-						image_index = expression
-						event_user(0)
-						
+		if string_char_at(test_string, index) == "/" {
+			if string_char_at(test_string,index+1) == "S" {
+				if string_canbe_int(string_char_at(test_string,index+2)) &&
+					string_canbe_int(string_char_at(test_string,index+3)) && 
+					string_canbe_int(string_char_at(test_string,index+4)) {
+					var cmp = floor(real(string_char_at(test_string,index+2) +
+								string_char_at(test_string,index+3) +
+								string_char_at(test_string,index+4)
+							))
+				
+				
+					switch cmp {
+						case 0:
+							snd_play(snd_phonecall,1.1)
+							//audio_play_sound(snd_phonecall,91,false)
+							break
+						default:
+							break
+				
 					}
 					index += 5
-					
-			}
-		}
-		if string_char_at(test_string, index + 1) == "C" {
-			var idk = false
-			is_choicer = true
-			index += 2
-			var ii = index + 3 
-			var choicer_str = ""
-			for (var i = ii; i <= string_length(test_string); i++) {
-				
-				if string_char_at(test_string, i) != " " {
-					if string_char_at(test_string,i) == "_" {
-						test_string = string_delete(test_string,i,1)
-						test_string = string_insert(" ",test_string,i)
-					}
-					choicer_str += string_char_at(test_string,i)
-					
 				}
+		
+			}
+			else if string_char_at(test_string,index+1) == "H" {
+				halt = true
+				index += 2
+			}
+			else if string_char_at(test_string,index+1) == "R" {
+				halt = false
+				index += 2
+			}
+			else if string_char_at(test_string,index + 1) == "C" {
+				is_choicer = true
+			}
+			else if string_char_at(test_string, index + 1) == "S" {
+				index += 2
+				skippable = true
+			}
+			else if string_char_at(test_string, index + 1) == "E" {
+				stop_draw = true
+				stop_snd = true
+				paused = true
+				if !is_choicer
+					alarm[0] = 10
 				else {
-					if string_length(choicer_str) != 0 {
-						array_push(choicer_choices,choicer_str)
-						
-					}
-					choicer_str = ""
+					skippable = true
 				}
-			}
-			sdm(choicer_choices)
-			for (var i = 0; i < array_length(choicer_choices);i++) {
-				if string_char_at(choicer_choices[i],1) == "^" {
-					array_delete(choicer_choices,i,1)
-					i--
-				}
-				if string_char_at(choicer_choices[i],1) == "/" {
-					array_delete(choicer_choices,i,1)
-					i--
-				}
-				if string_char_at(choicer_choices[i],1) == "#" {
-					array_delete(choicer_choices,i,1)
-					i--
-				}
-				
-			}
-			sdm(choicer_choices)
-			sdm(test_string)
-			
-			
-		}
-		if string_char_at(test_string, index + 1) == "G" {
-			if string_char_at(test_string, index + 2) == "P" {
-				if (string_char_at(test_string, index + 3) == "+" || string_char_at(test_string, index + 3) == "-") &&
-					string_canbe_int(string_char_at(test_string, index + 4)) &&
-					string_canbe_int(string_char_at(test_string, index + 5)) &&
-					string_canbe_int(string_char_at(test_string, index + 6)) {
-						global.player_points += real(
-													string_char_at(test_string, index + 3) +
-													string_char_at(test_string, index + 4) +
-													string_char_at(test_string, index + 5) +
-													string_char_at(test_string, index + 6)
-												)
-						index += 7
-				}
+				index += 2
 			}
 		}
-		
-		// Sound Player
-		if string_char_at(test_string, index + 1) == "S" {
-			if string_char_at(test_string, index + 2) == "P" {
-				if string_canbe_int(string_char_at(test_string, index + 3)) &&
-					string_canbe_int(string_char_at(test_string, index + 4)) &&
-					string_canbe_int(string_char_at(test_string, index + 5)) {
-						var compare = real(
-										string_char_at(test_string, index + 3) +
-										string_char_at(test_string, index + 4) +
-										string_char_at(test_string, index + 5)
+	
+		if string_char_at(test_string,index) == "\\" {
+			if string_char_at(test_string,index+1) == "E"{
+				if string_canbe_int(string_char_at(test_string,index+2)) &&
+					string_canbe_int(string_char_at(test_string,index+3)) &&
+					string_canbe_int(string_char_at(test_string,index+4)) {
+						while true {
+							var cmp = real(string_char_at(test_string,index+2) +
+											string_char_at(test_string,index+3) +
+											string_char_at(test_string,index+4)
 									)
-						switch compare {
-							case 0:
-								snd_play(snd_notice,1)
-								break
-							case 1:
-								snd_play(snd_openchest,1)
-								break
-							case 2:
-								snd_play(snd_award_1,1)
-								break
-							default:
-								break
+							with global.facechoice {
+								image_index = cmp
+							}
+							test_string = string_delete(test_string,index,5)
+						
+							break
+						
 						}
-						index += 6
-				}
+					
+					}
 			}
 		}
-		// Expression Scaler By X
-		if string_char_at(test_string, index + 1) == "E" {
-			if string_char_at(test_string, index + 2) == "S" {
-				if string_char_at(test_string, index + 3) == "C" {
-					if string_char_at(test_string, index + 4) == "X" {
-						if string_canbe_int(string_char_at(test_string, index + 5)) &&
-							string_canbe_int(string_char_at(test_string, index + 6)) && 
-							string_canbe_int(string_char_at(test_string, index + 7)) {
-							_spr_scalex = real(
-											string_char_at(test_string, index + 5) +
-											string_char_at(test_string, index + 6) +
-											string_char_at(test_string, index + 7)
-										)
-							index += 8
-							
+		if string_char_at(test_string, index) == "#" {
+			// Give points
+			if string_char_at(test_string, index+1) == "E" {
+				if string_canbe_int(string_char_at(test_string, index+2)) &&
+					string_canbe_int(string_char_at(test_string, index+3)) &&
+					string_canbe_int(string_char_at(test_string, index+4)){
+						var expression = string_copy(test_string,index+2,3)
+						expression = real(expression)
+					
+						with global.facechoice {
+							image_index = expression
+							event_user(0)
+						
 						}
+						index += 5
+					
+				}
+			}
+			if string_char_at(test_string, index + 1) == "C" {
+				var idk = false
+				is_choicer = true
+				index += 2
+				var ii = index + 3 
+				var choicer_str = ""
+				for (var i = ii; i <= string_length(test_string); i++) {
+				
+					if string_char_at(test_string, i) != " " {
+						if string_char_at(test_string,i) == "_" {
+							test_string = string_delete(test_string,i,1)
+							test_string = string_insert(" ",test_string,i)
+						}
+						choicer_str += string_char_at(test_string,i)
+					
+					}
+					else {
+						if string_length(choicer_str) != 0 {
+							array_push(choicer_choices,choicer_str)
+						
+						}
+						choicer_str = ""
 					}
 				}
-			}
-		}
-		
-		// Expression Scaler By Y
-		if string_char_at(test_string, index + 1) == "E" {
-			if string_char_at(test_string, index + 2) == "S" {
-				if string_char_at(test_string, index + 3) == "C" {
-					if string_char_at(test_string, index + 4) == "Y" {
-						if string_canbe_int(string_char_at(test_string, index + 5)) &&
-							string_canbe_int(string_char_at(test_string, index + 6)) && 
-							string_canbe_int(string_char_at(test_string, index + 7)) {
-							_spr_scaley = real(
-											string_char_at(test_string, index + 5) +
-											string_char_at(test_string, index + 6) +
-											string_char_at(test_string, index + 7)
-										)
-							index += 8
-							
-						}
+				sdm(choicer_choices)
+				for (var i = 0; i < array_length(choicer_choices);i++) {
+					if string_char_at(choicer_choices[i],1) == "^" {
+						array_delete(choicer_choices,i,1)
+						i--
 					}
+					if string_char_at(choicer_choices[i],1) == "/" {
+						array_delete(choicer_choices,i,1)
+						i--
+					}
+					if string_char_at(choicer_choices[i],1) == "#" {
+						array_delete(choicer_choices,i,1)
+						i--
+					}
+				
 				}
+				sdm(choicer_choices)
+				sdm(test_string)
+			
+			
 			}
-		}
-		// Expression Changer (What character portrait to use)
-		
-		
-		if string_char_at(test_string, index + 1) == "F" {
-			special_text = true
-			index += 2
-		}
-		
-		if string_char_at(test_string, index + 1) == "A" {
-			chest_award = true
-			index += 2	
-		}	
-		
-		if string_char_at(test_string, index + 1) == "r" {
-			if string_char_at(test_string, index + 2) == "t" {
-				if string_canbe_int(string_char_at(test_string, index + 3)) &&
-					string_canbe_int(string_char_at(test_string, index + 4)) &&
-					string_canbe_int(string_char_at(test_string, index + 5)) &&
-					string_canbe_int(string_char_at(test_string, index + 6)) &&
-					string_canbe_int(string_char_at(test_string, index + 7)) {
-						fade_rate = real($"{string_char_at(test_string, index + 3)}{string_char_at(test_string, index + 4)}.{string_char_at(test_string, index + 5)}{string_char_at(test_string, index + 6)}{string_char_at(test_string, index + 7)}")
-						index += 8
-				}
-			}
-		}
-		
-		if string_char_at(test_string, index + 1) == "t" {
-			if string_canbe_int(string_char_at(test_string, index + 2)) &&
-				string_canbe_int(string_char_at(test_string, index + 3)) &&
-				string_canbe_int(string_char_at(test_string, index + 4)) {
-				var compare = real(
-					string_char_at(test_string, index + 2) +
-					string_char_at(test_string, index + 3) +
-					string_char_at(test_string, index + 4)
-				)
-				index += 5
-				switch compare {
-					case 0:
-						snd = snd_txt1
-						break
-					case 1:
-						snd = snd_txt2
-						break
-					case 2:
-						snd = typer_sound.flowery
-						break
-					case 3:
-						snd = snd_txtnoelle
-						break
-					case 4:
-						snd = typer_sound.gaster
-						break
-					case 5:
-						snd = snd_floweytalk1
-						break
-					case 6:
-						snd = snd_floweytalk2
-						break
-					case 7:
-						snd = snd_toriel_talk1
-						break
-					case 8:
-						snd = snd_sans_talk1
-						break
-					case 9:
-						snd = snd_txtsus
-						break
-					case 10:
-						snd = snd_txtral
-						break
-					case 11:
-						snd = snd_testtalk
-						break
-					case 999:
-						snd = noone
-						break
-					default:
-						snd = noone
-						break
-				}	
-			}
-		}
-		
-		if string_char_at(test_string, index + 1) == "f" {
-			if string_char_at(test_string, index + 2) == "n" {
-				if string_char_at(test_string, index + 3) == "t" {
-					if string_canbe_int(string_char_at(test_string, index + 4)) &&
+			if string_char_at(test_string, index + 1) == "G" {
+				if string_char_at(test_string, index + 2) == "P" {
+					if (string_char_at(test_string, index + 3) == "+" || string_char_at(test_string, index + 3) == "-") &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
 						string_canbe_int(string_char_at(test_string, index + 5)) &&
 						string_canbe_int(string_char_at(test_string, index + 6)) {
-						var compare = real(
-										string_char_at(test_string, index + 4) +
-										string_char_at(test_string, index + 5) +
-										string_char_at(test_string, index + 6)
-									)
-						index += 7
-						switch compare {
-							case 1:
-								font = fnt_main
-								sdm("font main")
-								break
-							case 2:
-								font = fnt_sans
-								break
-							default:
-								break
+							global.player_points += real(
+														string_char_at(test_string, index + 3) +
+														string_char_at(test_string, index + 4) +
+														string_char_at(test_string, index + 5) +
+														string_char_at(test_string, index + 6)
+													)
+							index += 7
+					}
+				}
+			}
+		
+			// Sound Player
+			if string_char_at(test_string, index + 1) == "S" {
+				if string_char_at(test_string, index + 2) == "P" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) {
+							var compare = real(
+											string_char_at(test_string, index + 3) +
+											string_char_at(test_string, index + 4) +
+											string_char_at(test_string, index + 5)
+										)
+							switch compare {
+								case 0:
+									snd_play(snd_notice,1)
+									break
+								case 1:
+									snd_play(snd_openchest,1)
+									break
+								case 2:
+									snd_play(snd_award_1,1)
+									break
+								default:
+									break
+							}
+							index += 6
+					}
+				}
+			}
+			// Expression Scaler By X
+			if string_char_at(test_string, index + 1) == "E" {
+				if string_char_at(test_string, index + 2) == "S" {
+					if string_char_at(test_string, index + 3) == "C" {
+						if string_char_at(test_string, index + 4) == "X" {
+							if string_canbe_int(string_char_at(test_string, index + 5)) &&
+								string_canbe_int(string_char_at(test_string, index + 6)) && 
+								string_canbe_int(string_char_at(test_string, index + 7)) {
+								_spr_scalex = real(
+												string_char_at(test_string, index + 5) +
+												string_char_at(test_string, index + 6) +
+												string_char_at(test_string, index + 7)
+											)
+								index += 8
+							
+							}
 						}
+					}
+				}
+			}
+		
+			// Expression Scaler By Y
+			if string_char_at(test_string, index + 1) == "E" {
+				if string_char_at(test_string, index + 2) == "S" {
+					if string_char_at(test_string, index + 3) == "C" {
+						if string_char_at(test_string, index + 4) == "Y" {
+							if string_canbe_int(string_char_at(test_string, index + 5)) &&
+								string_canbe_int(string_char_at(test_string, index + 6)) && 
+								string_canbe_int(string_char_at(test_string, index + 7)) {
+								_spr_scaley = real(
+												string_char_at(test_string, index + 5) +
+												string_char_at(test_string, index + 6) +
+												string_char_at(test_string, index + 7)
+											)
+								index += 8
+							
+							}
+						}
+					}
+				}
+			}
+			// Expression Changer (What character portrait to use)
+		
+		
+			if string_char_at(test_string, index + 1) == "F" {
+				special_text = true
+				index += 2
+			}
+		
+			if string_char_at(test_string, index + 1) == "A" {
+				chest_award = true
+				index += 2	
+			}	
+		
+			if string_char_at(test_string, index + 1) == "r" {
+				if string_char_at(test_string, index + 2) == "t" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) &&
+						string_canbe_int(string_char_at(test_string, index + 6)) &&
+						string_canbe_int(string_char_at(test_string, index + 7)) {
+							fade_rate = real($"{string_char_at(test_string, index + 3)}{string_char_at(test_string, index + 4)}.{string_char_at(test_string, index + 5)}{string_char_at(test_string, index + 6)}{string_char_at(test_string, index + 7)}")
+							index += 8
+					}
+				}
+			}
+		
+			if string_char_at(test_string, index + 1) == "t" {
+				if string_canbe_int(string_char_at(test_string, index + 2)) &&
+					string_canbe_int(string_char_at(test_string, index + 3)) &&
+					string_canbe_int(string_char_at(test_string, index + 4)) {
+					var compare = real(
+						string_char_at(test_string, index + 2) +
+						string_char_at(test_string, index + 3) +
+						string_char_at(test_string, index + 4)
+					)
+					index += 5
+					switch compare {
+						case 0:
+							snd = snd_txt1
+							break
+						case 1:
+							snd = snd_txt2
+							break
+						case 2:
+							snd = typer_sound.flowery
+							break
+						case 3:
+							snd = snd_txtnoelle
+							break
+						case 4:
+							snd = typer_sound.gaster
+							break
+						case 5:
+							snd = snd_floweytalk1
+							break
+						case 6:
+							snd = snd_floweytalk2
+							break
+						case 7:
+							snd = snd_toriel_talk1
+							break
+						case 8:
+							snd = snd_sans_talk1
+							break
+						case 9:
+							snd = snd_txtsus
+							break
+						case 10:
+							snd = snd_txtral
+							break
+						case 11:
+							snd = snd_testtalk
+							break
+						case 999:
+							snd = noone
+							break
+						default:
+							snd = noone
+							break
+					}	
+				}
+			}
+		
+			if string_char_at(test_string, index + 1) == "f" {
+				if string_char_at(test_string, index + 2) == "n" {
+					if string_char_at(test_string, index + 3) == "t" {
+						if string_canbe_int(string_char_at(test_string, index + 4)) &&
+							string_canbe_int(string_char_at(test_string, index + 5)) &&
+							string_canbe_int(string_char_at(test_string, index + 6)) {
+							var compare = real(
+											string_char_at(test_string, index + 4) +
+											string_char_at(test_string, index + 5) +
+											string_char_at(test_string, index + 6)
+										)
+							index += 7
+							switch compare {
+								case 1:
+									font = fnt_main
+									sdm("font main")
+									break
+								case 2:
+									font = fnt_sans
+									break
+								default:
+									break
+							}
+						}
+					}
+				}	
+			}	
+		}
+	
+		if string_char_at(test_string, index) == "^" {
+			if string_char_at(test_string, index + 1) == "D" {
+				if string_char_at(test_string, index + 2) == "T" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) &&
+						string_canbe_int(string_char_at(test_string, index + 6)) {
+					
+						distance = real(
+							string_char_at(test_string, index + 3) +
+							string_char_at(test_string, index + 4) +
+							string_char_at(test_string, index + 5) +
+							string_char_at(test_string, index + 6)
+						)
+						index += 6
 					}
 				}
 			}	
-		}	
-	}
-	
-	if string_char_at(test_string, index) == "^" {
-		if string_char_at(test_string, index + 1) == "D" {
-			if string_char_at(test_string, index + 2) == "T" {
-				if string_canbe_int(string_char_at(test_string, index + 3)) &&
-					string_canbe_int(string_char_at(test_string, index + 4)) &&
-					string_canbe_int(string_char_at(test_string, index + 5)) &&
-					string_canbe_int(string_char_at(test_string, index + 6)) {
-					
-					distance = real(
-						string_char_at(test_string, index + 3) +
-						string_char_at(test_string, index + 4) +
-						string_char_at(test_string, index + 5) +
-						string_char_at(test_string, index + 6)
-					)
-					index += 6
+			else if string_char_at(test_string, index + 1) == "S" {
+				if string_canbe_int(string_char_at(test_string, index + 2)) &&
+					string_canbe_int(string_char_at(test_string, index + 3)) &&
+					string_canbe_int(string_char_at(test_string, index + 4)) {
+					var _d1 = string_char_at(test_string, index + 2)
+					var _d2 = string_char_at(test_string, index + 3)
+					var _d3 = string_char_at(test_string, index + 4)
+					snd_delay = real(_d1 + _d2 + _d3)
+					snd_timer = 0
+					index += 4
 				}
+			}	
+			else if string_canbe_int(string_char_at(test_string, index + 1)) &&
+				string_canbe_int(string_char_at(test_string, index + 2)) &&
+				string_canbe_int(string_char_at(test_string, index + 3)) {
+				var _d1 = string_char_at(test_string, index + 1)
+				var _d2 = string_char_at(test_string, index + 2)
+				var _d3 = string_char_at(test_string, index + 3)
+				delay = real(_d1 + _d2 + _d3)
+				timer = 0
+				index += 3
 			}
-		}	
-		else if string_char_at(test_string, index + 1) == "S" {
-			if string_canbe_int(string_char_at(test_string, index + 2)) &&
-				string_canbe_int(string_char_at(test_string, index + 3)) &&
-				string_canbe_int(string_char_at(test_string, index + 4)) {
-				var _d1 = string_char_at(test_string, index + 2)
-				var _d2 = string_char_at(test_string, index + 3)
-				var _d3 = string_char_at(test_string, index + 4)
-				snd_delay = real(_d1 + _d2 + _d3)
-				snd_timer = 0
-				index += 4
+			else if string_char_at(test_string, index + 1) == "+" || !string_canbe_int(string_char_at(test_string, index + 1)) {
+				visible_text += string_char_at(test_string, index)
+				visible_text += string_char_at(test_string, index + 1)
+				index++
 			}
-		}	
-		else if string_canbe_int(string_char_at(test_string, index + 1)) &&
-			string_canbe_int(string_char_at(test_string, index + 2)) &&
-			string_canbe_int(string_char_at(test_string, index + 3)) {
-			var _d1 = string_char_at(test_string, index + 1)
-			var _d2 = string_char_at(test_string, index + 2)
-			var _d3 = string_char_at(test_string, index + 3)
-			delay = real(_d1 + _d2 + _d3)
-			timer = 0
-			index += 3
 		}
-		else if string_char_at(test_string, index + 1) == "+" || !string_canbe_int(string_char_at(test_string, index + 1)) {
+		else {
 			visible_text += string_char_at(test_string, index)
-			visible_text += string_char_at(test_string, index + 1)
-			index++
 		}
-	}
-	else {
-		visible_text += string_char_at(test_string, index)
-	}
 	
-	timer = 0
+		timer = 0
 	
-	if string_length(visible_text) >= string_length(test_string) {
-		stop_snd = true	
-		sdm("true")
-		canplay = false
-	}	
-	playtxt = !playtxt
-	if string_char_at(test_string,index) != " " && string_char_at(test_string,index) != "  " {
-		if !stop_draw {
-			if snd == typer_sound.flowery {
-				if playtxt {
-					handle = typersnd_play(snd,handle)
-					
-				}
-			}
-			else if snd == snd_txtsus {
-				if playtxt && delay <= 3 {
-					handle = typersnd_play(snd,handle)
-				}
-				else {
-					handle = typersnd_play(snd,handle)
-				}
-				
-			}
-			else if snd != noone {
-				handle = typersnd_play(snd,handle)
-				paused = false
-			}
-			
-		}
+		if string_length(visible_text) >= string_length(test_string) {
+			stop_snd = true	
+			sdm("true")
+			canplay = false
+		}	
 	}
-	
 }
 else {
+	if timer / global.deltatime >= delay && !stop_draw {
+		index++
+		if string_char_at(test_string, index) == "/" {
+			if string_char_at(test_string,index+1) == "S" {
+				if string_canbe_int(string_char_at(test_string,index+2)) &&
+					string_canbe_int(string_char_at(test_string,index+3)) && 
+					string_canbe_int(string_char_at(test_string,index+4)) {
+					var cmp = floor(real(string_char_at(test_string,index+2) +
+								string_char_at(test_string,index+3) +
+								string_char_at(test_string,index+4)
+							))
+				
+				
+					switch cmp {
+						case 0:
+							snd_play(snd_phonecall,1.1)
+							//audio_play_sound(snd_phonecall,91,false)
+							break
+						default:
+							break
+				
+					}
+					index += 5
+				}
+		
+			}
+			else if string_char_at(test_string,index+1) == "H" {
+				halt = true
+				index += 2
+			}
+			else if string_char_at(test_string,index+1) == "R" {
+				halt = false
+				index += 2
+			}
+			else if string_char_at(test_string,index + 1) == "C" {
+				is_choicer = true
+			}
+			else if string_char_at(test_string, index + 1) == "S" {
+				index += 2
+				skippable = true
+			}
+			else if string_char_at(test_string, index + 1) == "E" {
+				stop_draw = true
+				stop_snd = true
+				paused = true
+				if !is_choicer
+					alarm[0] = 10
+				else {
+					skippable = true
+				}
+				index += 2
+			}
+		}
 	
+		if string_char_at(test_string,index) == "\\" {
+			if string_char_at(test_string,index+1) == "E"{
+				if string_canbe_int(string_char_at(test_string,index+2)) &&
+					string_canbe_int(string_char_at(test_string,index+3)) &&
+					string_canbe_int(string_char_at(test_string,index+4)) {
+						while true {
+							var cmp = real(string_char_at(test_string,index+2) +
+											string_char_at(test_string,index+3) +
+											string_char_at(test_string,index+4)
+									)
+							with global.facechoice {
+								image_index = cmp
+							}
+							test_string = string_delete(test_string,index,5)
+						
+							break
+						
+						}
+					
+					}
+			}
+		}
+		if string_char_at(test_string, index) == "#" {
+			// Give points
+			if string_char_at(test_string, index+1) == "E" {
+				if string_canbe_int(string_char_at(test_string, index+2)) &&
+					string_canbe_int(string_char_at(test_string, index+3)) &&
+					string_canbe_int(string_char_at(test_string, index+4)){
+						var expression = string_copy(test_string,index+2,3)
+						expression = real(expression)
+					
+						with global.facechoice {
+							image_index = expression
+							event_user(0)
+						
+						}
+						index += 5
+					
+				}
+			}
+			if string_char_at(test_string, index + 1) == "C" {
+				var idk = false
+				is_choicer = true
+				index += 2
+				var ii = index + 3 
+				var choicer_str = ""
+				for (var i = ii; i <= string_length(test_string); i++) {
+				
+					if string_char_at(test_string, i) != " " {
+						if string_char_at(test_string,i) == "_" {
+							test_string = string_delete(test_string,i,1)
+							test_string = string_insert(" ",test_string,i)
+						}
+						choicer_str += string_char_at(test_string,i)
+					
+					}
+					else {
+						if string_length(choicer_str) != 0 {
+							array_push(choicer_choices,choicer_str)
+						
+						}
+						choicer_str = ""
+					}
+				}
+				sdm(choicer_choices)
+				for (var i = 0; i < array_length(choicer_choices);i++) {
+					if string_char_at(choicer_choices[i],1) == "^" {
+						array_delete(choicer_choices,i,1)
+						i--
+					}
+					if string_char_at(choicer_choices[i],1) == "/" {
+						array_delete(choicer_choices,i,1)
+						i--
+					}
+					if string_char_at(choicer_choices[i],1) == "#" {
+						array_delete(choicer_choices,i,1)
+						i--
+					}
+				
+				}
+				sdm(choicer_choices)
+				sdm(test_string)
+			
+			
+			}
+			if string_char_at(test_string, index + 1) == "G" {
+				if string_char_at(test_string, index + 2) == "P" {
+					if (string_char_at(test_string, index + 3) == "+" || string_char_at(test_string, index + 3) == "-") &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) &&
+						string_canbe_int(string_char_at(test_string, index + 6)) {
+							global.player_points += real(
+														string_char_at(test_string, index + 3) +
+														string_char_at(test_string, index + 4) +
+														string_char_at(test_string, index + 5) +
+														string_char_at(test_string, index + 6)
+													)
+							index += 7
+					}
+				}
+			}
+		
+			// Sound Player
+			if string_char_at(test_string, index + 1) == "S" {
+				if string_char_at(test_string, index + 2) == "P" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) {
+							var compare = real(
+											string_char_at(test_string, index + 3) +
+											string_char_at(test_string, index + 4) +
+											string_char_at(test_string, index + 5)
+										)
+							switch compare {
+								case 0:
+									snd_play(snd_notice,1)
+									break
+								case 1:
+									snd_play(snd_openchest,1)
+									break
+								case 2:
+									snd_play(snd_award_1,1)
+									break
+								default:
+									break
+							}
+							index += 6
+					}
+				}
+			}
+			// Expression Scaler By X
+			if string_char_at(test_string, index + 1) == "E" {
+				if string_char_at(test_string, index + 2) == "S" {
+					if string_char_at(test_string, index + 3) == "C" {
+						if string_char_at(test_string, index + 4) == "X" {
+							if string_canbe_int(string_char_at(test_string, index + 5)) &&
+								string_canbe_int(string_char_at(test_string, index + 6)) && 
+								string_canbe_int(string_char_at(test_string, index + 7)) {
+								_spr_scalex = real(
+												string_char_at(test_string, index + 5) +
+												string_char_at(test_string, index + 6) +
+												string_char_at(test_string, index + 7)
+											)
+								index += 8
+							
+							}
+						}
+					}
+				}
+			}
+		
+			// Expression Scaler By Y
+			if string_char_at(test_string, index + 1) == "E" {
+				if string_char_at(test_string, index + 2) == "S" {
+					if string_char_at(test_string, index + 3) == "C" {
+						if string_char_at(test_string, index + 4) == "Y" {
+							if string_canbe_int(string_char_at(test_string, index + 5)) &&
+								string_canbe_int(string_char_at(test_string, index + 6)) && 
+								string_canbe_int(string_char_at(test_string, index + 7)) {
+								_spr_scaley = real(
+												string_char_at(test_string, index + 5) +
+												string_char_at(test_string, index + 6) +
+												string_char_at(test_string, index + 7)
+											)
+								index += 8
+							
+							}
+						}
+					}
+				}
+			}
+			// Expression Changer (What character portrait to use)
+		
+		
+			if string_char_at(test_string, index + 1) == "F" {
+				special_text = true
+				index += 2
+			}
+		
+			if string_char_at(test_string, index + 1) == "A" {
+				chest_award = true
+				index += 2	
+			}	
+		
+			if string_char_at(test_string, index + 1) == "r" {
+				if string_char_at(test_string, index + 2) == "t" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) &&
+						string_canbe_int(string_char_at(test_string, index + 6)) &&
+						string_canbe_int(string_char_at(test_string, index + 7)) {
+							fade_rate = real($"{string_char_at(test_string, index + 3)}{string_char_at(test_string, index + 4)}.{string_char_at(test_string, index + 5)}{string_char_at(test_string, index + 6)}{string_char_at(test_string, index + 7)}")
+							index += 8
+					}
+				}
+			}
+		
+			if string_char_at(test_string, index + 1) == "t" {
+				if string_canbe_int(string_char_at(test_string, index + 2)) &&
+					string_canbe_int(string_char_at(test_string, index + 3)) &&
+					string_canbe_int(string_char_at(test_string, index + 4)) {
+					var compare = real(
+						string_char_at(test_string, index + 2) +
+						string_char_at(test_string, index + 3) +
+						string_char_at(test_string, index + 4)
+					)
+					index += 5
+					switch compare {
+						case 0:
+							snd = snd_txt1
+							break
+						case 1:
+							snd = snd_txt2
+							break
+						case 2:
+							snd = typer_sound.flowery
+							break
+						case 3:
+							snd = snd_txtnoelle
+							break
+						case 4:
+							snd = typer_sound.gaster
+							break
+						case 5:
+							snd = snd_floweytalk1
+							break
+						case 6:
+							snd = snd_floweytalk2
+							break
+						case 7:
+							snd = snd_toriel_talk1
+							break
+						case 8:
+							snd = snd_sans_talk1
+							break
+						case 9:
+							snd = snd_txtsus
+							break
+						case 10:
+							snd = snd_txtral
+							break
+						case 11:
+							snd = snd_testtalk
+							break
+						case 999:
+							snd = noone
+							break
+						default:
+							snd = noone
+							break
+					}	
+				}
+			}
+		
+			if string_char_at(test_string, index + 1) == "f" {
+				if string_char_at(test_string, index + 2) == "n" {
+					if string_char_at(test_string, index + 3) == "t" {
+						if string_canbe_int(string_char_at(test_string, index + 4)) &&
+							string_canbe_int(string_char_at(test_string, index + 5)) &&
+							string_canbe_int(string_char_at(test_string, index + 6)) {
+							var compare = real(
+											string_char_at(test_string, index + 4) +
+											string_char_at(test_string, index + 5) +
+											string_char_at(test_string, index + 6)
+										)
+							index += 7
+							switch compare {
+								case 1:
+									font = fnt_main
+									sdm("font main")
+									break
+								case 2:
+									font = fnt_sans
+									break
+								default:
+									break
+							}
+						}
+					}
+				}	
+			}	
+		}
+	
+		if string_char_at(test_string, index) == "^" {
+			if string_char_at(test_string, index + 1) == "D" {
+				if string_char_at(test_string, index + 2) == "T" {
+					if string_canbe_int(string_char_at(test_string, index + 3)) &&
+						string_canbe_int(string_char_at(test_string, index + 4)) &&
+						string_canbe_int(string_char_at(test_string, index + 5)) &&
+						string_canbe_int(string_char_at(test_string, index + 6)) {
+					
+						distance = real(
+							string_char_at(test_string, index + 3) +
+							string_char_at(test_string, index + 4) +
+							string_char_at(test_string, index + 5) +
+							string_char_at(test_string, index + 6)
+						)
+						index += 6
+					}
+				}
+			}	
+			else if string_char_at(test_string, index + 1) == "S" {
+				if string_canbe_int(string_char_at(test_string, index + 2)) &&
+					string_canbe_int(string_char_at(test_string, index + 3)) &&
+					string_canbe_int(string_char_at(test_string, index + 4)) {
+					var _d1 = string_char_at(test_string, index + 2)
+					var _d2 = string_char_at(test_string, index + 3)
+					var _d3 = string_char_at(test_string, index + 4)
+					snd_delay = real(_d1 + _d2 + _d3)
+					snd_timer = 0
+					index += 4
+				}
+			}	
+			else if string_canbe_int(string_char_at(test_string, index + 1)) &&
+				string_canbe_int(string_char_at(test_string, index + 2)) &&
+				string_canbe_int(string_char_at(test_string, index + 3)) {
+				var _d1 = string_char_at(test_string, index + 1)
+				var _d2 = string_char_at(test_string, index + 2)
+				var _d3 = string_char_at(test_string, index + 3)
+				delay = real(_d1 + _d2 + _d3)
+				timer = 0
+				index += 3
+			}
+			else if string_char_at(test_string, index + 1) == "+" || !string_canbe_int(string_char_at(test_string, index + 1)) {
+				visible_text += string_char_at(test_string, index)
+				visible_text += string_char_at(test_string, index + 1)
+				index++
+			}
+		}
+		else {
+			visible_text += string_char_at(test_string, index)
+		}
+	
+		timer = 0
+	
+		if string_length(visible_text) >= string_length(test_string) {
+			stop_snd = true	
+			
+			canplay = false
+		}	
+		if strat(test_string,index) != " " {
+			if !stop_draw {
+				if snd == typer_sound.flowery {
+					if playtxt {
+						handle = typersnd_play(snd,handle)
+					
+					}
+				}
+				else if snd == snd_txtsus {
+					if playtxt && delay <= 3 {
+						handle = typersnd_play(snd,handle)
+					}
+					else {
+						handle = typersnd_play(snd,handle)
+					}
+				}
+				else if snd != noone {
+					handle = typersnd_play(snd,handle)
+					paused = false
+				}
+			
+			}
+		}
+	}
 }
 if delay >= 10 {
 	paused = true

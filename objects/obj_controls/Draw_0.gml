@@ -2,6 +2,7 @@ var setts = draw_get_settings()
 var dw = display_get_gui_width()
 var dh = display_get_gui_height()
 if global.osflavor == PC || os_type == os_gxgames{
+	
 	global.w_held = keyboard_check(ord(global.w)) || keyboard_check(vk_up)
 	global.w_press = keyboard_check_pressed(ord(global.w)) || keyboard_check_pressed(vk_up)
 	global.a_held = keyboard_check(ord(global.a)) || keyboard_check(vk_left)
@@ -14,9 +15,32 @@ if global.osflavor == PC || os_type == os_gxgames{
 	global.interacted_x = keyboard_check_pressed(ord(global._x))
 	global.interacted_c = keyboard_check_pressed(ord(global.c))
 	global.interacted_f = keyboard_check_pressed(ord(global.f))
+	global.held_c = keyboard_check(ord(global.c))
 	global.held_x = keyboard_check(ord(global._x))
 	global.l_click = device_mouse_check_button_pressed(0,mb_left)
 	global.l_held = device_mouse_check_button(0,mb_left)
+	if len(global.controllers) > 0 {
+		global.w_held = gamepad_button_check(global.controllers[0],gp_padu)
+		global.w_press = gamepad_button_check_pressed(global.controllers[0],gp_padu)
+		
+		global.a_held = gamepad_button_check(global.controllers[0],gp_padl)
+		global.a_press = gamepad_button_check_pressed(global.controllers[0],gp_padl)
+		
+		global.s_held = gamepad_button_check(global.controllers[0],gp_padd)
+		global.s_press = gamepad_button_check_pressed(global.controllers[0],gp_padd)
+		
+		global.d_held = gamepad_button_check(global.controllers[0],gp_padr)
+		global.d_press = gamepad_button_check_pressed(global.controllers[0],gp_padr)
+		
+		global.interacted = gamepad_button_check_pressed(global.controllers[0],gp_face1)
+		global.interacted_x = gamepad_button_check_pressed(global.controllers[0],gp_face3)
+		global.interacted_c = gamepad_button_check_pressed(global.controllers[0],gp_face4)
+		global.interacted_f = gamepad_button_check_pressed(global.controllers[0],gp_stickl)
+		global.held_x = gamepad_button_check(global.controllers[0],gp_face3)
+		global.l_click = device_mouse_check_button_pressed(0,mb_left)
+		global.l_held = device_mouse_check_button(0,mb_left)
+	}
+	
 }
 else if global.osflavor == SwitchNX {
 	global.w_held = gamepad_button_check(lcon_id,gp_padu)

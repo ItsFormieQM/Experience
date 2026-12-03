@@ -1,12 +1,15 @@
 if !global.cutscene {
 	advance = false
 }
+if global.held_c {
+	interacted = true
+}
 if true {
 	if is_choicer {
 		exit
 	}
 	if !global.dialogue_autoskip {
-		if global.interacted && skippable && global.dialogue_enable_progress{
+		if interacted && skippable && global.dialogue_enable_progress{
 			sdm("how tf")
 			if owner != noone {
 				with owner {
@@ -17,6 +20,7 @@ if true {
 			buffer = true
 			checkedforswear = false
 			global.interacted = false
+			interacted = false
 			if special_text {
 				fade = true
 			}
@@ -151,6 +155,7 @@ if true {
 			playtxt = false
 			buffer = true
 			global.interacted = false
+			interacted = false
 			if special_text {
 				fade = true
 			}

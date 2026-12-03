@@ -393,6 +393,7 @@
     {"id":{"name":"scr_flags","path":"scripts/scr_flags/scr_flags.yy",},},
     {"id":{"name":"scr_gameover","path":"scripts/scr_gameover/scr_gameover.yy",},},
     {"id":{"name":"scr_get_battle_lines","path":"scripts/scr_get_battle_lines/scr_get_battle_lines.yy",},},
+    {"id":{"name":"scr_get_controller_type","path":"scripts/scr_get_controller_type/scr_get_controller_type.yy",},},
     {"id":{"name":"scr_get_custom_roomname","path":"scripts/scr_get_custom_roomname/scr_get_custom_roomname.yy",},},
     {"id":{"name":"scr_get_external_asset","path":"scripts/scr_get_external_asset/scr_get_external_asset.yy",},},
     {"id":{"name":"scr_get_savefile_values","path":"scripts/scr_get_savefile_values/scr_get_savefile_values.yy",},},

@@ -7,6 +7,7 @@ advance = false
 stopit = false
 OVERRIDE_Y = 0
 checkedforswear = false
+interacted = false
 if !variable_instance_exists(id,"owner") {
 	owner = noone
 }

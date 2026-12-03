@@ -92,7 +92,7 @@ if astate {
 				}
 			}
 			if len(global.player_items) > 0 {
-				if true {
+				if itemselop {
 					if global.a_press {
 						itemop--
 						if itemop < 0 {

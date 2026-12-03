@@ -1,3 +1,4 @@
+
 global.deltatime = 1
 global.chapter = string(1)
 sdm($"Deltatime: {global.deltatime}")
@@ -8,12 +9,13 @@ scr_load_preferences()
 scr_init()
 room_goto(room_gaster)
 texture_prefetch("Default")
-
+hascontroller = false
 enableautoz = false
 enable = function() {
 	enableautoz = true
 	alarm[1]  =1
 }
+global.controllers = []
 sdm(global.is_fs ? "True" : "False")
 window_center()
 scr_load_audio_external()

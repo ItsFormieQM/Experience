@@ -12,16 +12,40 @@ if spawned {
 		master_cutscener = instance_create(0,0,obj_cutscene_controller)
 	}
 }
+if keyboard_check(vk_enter) {
+	skiptimer++
+}
+else {
+	skiptimer = 0
+}
+if skiptimer >= 60*4 {
+	with cutscene_actor_get_instance(Actors.Kris) {
+		x = xstart
+		y = ystart
+	}
+	alarm[0] = 1
+	skiptimer = 0
+	
+}
 if instance_exists(kris_actor) && ran {
 	
 	if !executed {
 		with obj_savepoint {
 			visible = false
 		}
-		alarm[0] = 1
-		exit
+		//alarm[0] = 1
+		//exit
+		with cutscene_actor_get_instance(Actors.Kris) {
+			xstart = x
+			xstart = y
+		}
+		with player {
+			xstart = x
+			ystart = y
+		}
+		
 		cutscene_fade(0.0025,false)
-		sdm(global.actors)
+		
 		
 		dir = Left
 		sp = 2
