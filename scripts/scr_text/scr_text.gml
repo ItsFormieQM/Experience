@@ -828,6 +828,12 @@ function SCR_TEXT(_msc, ui = false,con = 0){
 				scr_normaltextoffset()
 				instance_create(0,0,obj_drawer)
 				break
+			case "i_test2":
+				
+				exit
+				scr_normaltextoffset()
+				instance_create(0,0,obj_drawer)
+				break
 			default:
 				index = 0
 				global.msg[index] = "* What a dirty hacker we got here./E"

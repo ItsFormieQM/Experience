@@ -120,11 +120,12 @@ if astate {
 							scr_normaltextoffset()
 							first_menu = true
 							othermenu = Pause_Options.NOONE
-							othermenu_i = 0
+							
 							astate = false
 							
 							instance_create(0,0,obj_drawer)
 							array_delete(global.player_items,othermenu_i,1)
+							othermenu_i = 0
 							break
 						case Pause_ItemOptions.INFO:
 							for (var i = 0; i < len(global.player_items[othermenu_i].description[1]); i++) {
@@ -145,11 +146,12 @@ if astate {
 							scr_normaltextoffset()
 							first_menu = true
 							othermenu = Pause_Options.NOONE
-							othermenu_i = 0
+							
 							astate = false
 							instance_create(0,0,obj_drawer)
 							snd_play(snd_select,1.2)
 							array_delete(global.player_items,othermenu_i,1)
+							othermenu_i = 0
 							break
 						default:
 							c_error("son")

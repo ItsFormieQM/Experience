@@ -1,6 +1,7 @@
 //cmd_battle_start(5)
 var clmp = clamp(instance_number(object_index)+1,1,9999)
-repeat clmp {
+repeat 1 {
+	array_push(global.normalbattle_enemyinst,obj_susie_enemy)
 	array_push(global.normalbattle_enemyinst,battle_object)
 }
 

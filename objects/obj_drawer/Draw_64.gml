@@ -95,7 +95,7 @@ if global.held_c || global.interacted_x {
 				stop_snd = true
 				paused = true
 				if !is_choicer
-					alarm[0] = 10
+					alarm[0] = 3
 				else {
 					skippable = true
 				}

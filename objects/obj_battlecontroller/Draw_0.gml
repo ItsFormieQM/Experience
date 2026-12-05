@@ -175,13 +175,13 @@ else if partyturn_act_sel {
 			
 			if actenemindex % 4 == 0 {
 				draw_set_colour(c_white)
-				if global.tp < global.actables[actenemindex].actables[j].tp {
+				if global.tp < global.actables[sel_fight_index].actables[j].tp {
 					draw_set_colour(c_gray)
 				}
 				draw_text_ext_transformed(
-					75+camx_ab+((actenemindex+1)/3),
+					75+camx_ab+((sel_fight_index+1)/3),
 					373+camy_ab+(j*30),
-					global.actables[actenemindex].actables[j].name,
+					global.actables[sel_fight_index].actables[j].name,
 					20,
 					9999,
 					0.99,
@@ -191,13 +191,13 @@ else if partyturn_act_sel {
 			}
 			else {
 				draw_set_colour(c_white)
-				if global.tp < global.actables[actenemindex].actables[j].tp {
+				if global.tp < global.actables[sel_fight_index].actables[j].tp {
 					draw_set_colour(c_gray)
 				}
 				draw_text_ext_transformed(
 					75+camx_ab,
 					373+camy_ab+(j*30),
-					global.actables[actenemindex].actables[j].name,
+					global.actables[sel_fight_index].actables[j].name,
 					20,
 					9999,
 					0.99,
@@ -209,7 +209,7 @@ else if partyturn_act_sel {
 		}
 		if global.interacted {
 			global.interacted = false
-			sdm(global.actables[actenemindex].actables[sel_act_index])
+			sdm(global.actables[sel_fight_index].actables[sel_act_index])
 			partyturn = true
 			partyturn_act_sel = false
 			partyturn_act = false

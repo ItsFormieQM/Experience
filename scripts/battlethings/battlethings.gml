@@ -9,14 +9,13 @@ function Act(_name,_tp,_description) constructor {
 function scr_enemydefeat() {
 	for (var i = 0; i < len(global.normalbattle_enemyinst);i++) {
 		if global.normalbattle_enemyinst[i] == id {
-			for (var i = 0; i < len(global.actables);i++) {
-				sdm(global.actables)
-				if global.actables[i]._id == id {
-					array_delete(global.actables,i,1)
-					break
-				}
+			for (var j = 0; j < len(global.actables);j++) {
+				sdm(global.actables[j])
+				
 			}
-			array_delete(global.normalbattle_enemyinst,i,1)
+			global.normalbattle_enemyinst[i] = none
+			scr_battle_leaderswitch()
+			//array_delete(global.normalbattle_enemyinst,i,1)
 			break
 		
 		}
@@ -268,5 +267,17 @@ function scr_showlostanim() {
 		sprite_index = other.sprite_index
 		image_xscale = other.image_xscale
 		image_yscale = other.image_yscale
+	}
+}
+function scr_battle_leaderswitch() {
+	var ne = global.normalbattle_enemyinst
+	for (var i = 0; i < len(ne); i++) {
+		 if i_exists(ne[i]) && !is_string(ne[i]) {
+			with ne[i] {
+				leader = true
+			}
+			sdm(boolstr(ne[i].leader))
+			break
+		 }
 	}
 }

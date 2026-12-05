@@ -4,28 +4,57 @@ if !stopprocess {
 	slower++
 }
 draw_set_font(fnt_battle)
-if slower >= delay && !stopprocess{
-	slower = 0
-	index++
-	delay = 2
-	if strat(teststr,index) == "^" {
-		if string_canbe_int(strat(teststr,index+1)){
-			delay = real(string_copy(teststr,index+1,3))
-			teststr = string_delete(teststr,index,4)
+if global.interacted_c || global.interacted_x {
+	while !stopprocess {
+		slower = 0
+		index++
+		delay = 2
+		if strat(teststr,index) == "^" {
+			if string_canbe_int(strat(teststr,index+1)){
+				delay = real(string_copy(teststr,index+1,3))
+				teststr = string_delete(teststr,index,4)
+			}
 		}
-	}
-	if strat(teststr,index) == "/"{
-		if strat(teststr,index+1) == "E" {
-			typersnd_play(snd)
-			stopprocess = true
+		if strat(teststr,index) == "/"{
+			if strat(teststr,index+1) == "E" {
+				
+				stopprocess = true
 			
+			}
+		}
+	
+		if !stopprocess {
+			vst += strat(teststr,index)
+			if strat(teststr,index) != " " {
+				
+			}
 		}
 	}
+}
+else {
+	if slower >= delay && !stopprocess{
+		slower = 0
+		index++
+		delay = 2
+		if strat(teststr,index) == "^" {
+			if string_canbe_int(strat(teststr,index+1)){
+				delay = real(string_copy(teststr,index+1,3))
+				teststr = string_delete(teststr,index,4)
+			}
+		}
+		if strat(teststr,index) == "/"{
+			if strat(teststr,index+1) == "E" {
+				typersnd_play(snd)
+				stopprocess = true
+			
+			}
+		}
 	
-	if !stopprocess {
-		vst += strat(teststr,index)
-		if strat(teststr,index) != " " {
-			typersnd_play(snd)
+		if !stopprocess {
+			vst += strat(teststr,index)
+			if strat(teststr,index) != " " {
+				typersnd_play(snd)
+			}
 		}
 	}
 }

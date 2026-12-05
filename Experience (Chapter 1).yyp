@@ -396,6 +396,7 @@
     {"id":{"name":"scr_get_controller_type","path":"scripts/scr_get_controller_type/scr_get_controller_type.yy",},},
     {"id":{"name":"scr_get_custom_roomname","path":"scripts/scr_get_custom_roomname/scr_get_custom_roomname.yy",},},
     {"id":{"name":"scr_get_external_asset","path":"scripts/scr_get_external_asset/scr_get_external_asset.yy",},},
+    {"id":{"name":"scr_get_item_desc","path":"scripts/scr_get_item_desc/scr_get_item_desc.yy",},},
     {"id":{"name":"scr_get_savefile_values","path":"scripts/scr_get_savefile_values/scr_get_savefile_values.yy",},},
     {"id":{"name":"scr_getimagedata","path":"scripts/scr_getimagedata/scr_getimagedata.yy",},},
     {"id":{"name":"scr_gettext","path":"scripts/scr_gettext/scr_gettext.yy",},},

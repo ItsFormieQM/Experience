@@ -2,12 +2,6 @@ snd_play(snd_spare,2.5)
 for (var i = 0; i < len(global.normalbattle_enemyinst);i++) {
 	if global.normalbattle_enemyinst[i] == id {
 		scr_enemydefeat()
-		try {
-			global.normalbattle_enemyinst[i].leader = true
-		}
-		catch (_ex) {
-			
-		}
 		break
 	}
 }

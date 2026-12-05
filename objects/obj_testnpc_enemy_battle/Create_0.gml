@@ -183,7 +183,7 @@ aura = []
 selected = false
 image_index = random_range(0,image_number-1)
 
-global.cbattlemus[0] = new_mus_init(mus_battle_sneo)
+global.cbattlemus[0] = new_mus_init(mus_battle_rb)
 if global.flag[Flag.Dream_World] {
 	global.cbattlemus[0] = new_mus_init(snd_none)
 }

@@ -66,7 +66,7 @@ if !partyturn {
 				sdm(actenemindex)
 				sdm(global.normalbattle_enemyinst)
 				instance_destroy(obj_drawer)
-				method_call(global.actables[actenemindex].actables[sel_act_index].acted,[global.normalbattle_enemyinst[sel_fight_index]])
+				method_call(global.actables[sel_fight_index].actables[sel_act_index].acted,[global.normalbattle_enemyinst[sel_fight_index]])
 			}
 			if partyturn_act {
 				actenemindex = sel_fight_index
