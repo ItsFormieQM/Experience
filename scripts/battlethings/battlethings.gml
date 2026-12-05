@@ -208,6 +208,7 @@ function Spare(successmsg,failmsg,pitymercy) constructor {
 		else {
 			output = _smsg
 			with enemy {
+				nowspared = true
 				alarm[sparealarmnum] = 30
 			}
 		}

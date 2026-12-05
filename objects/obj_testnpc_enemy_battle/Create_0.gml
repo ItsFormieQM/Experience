@@ -7,6 +7,7 @@ if instance_number(object_index) <= 1 {
 if is_dreamworld() {
 	sprite_index = spr_froggit_npc_drw
 }
+nowspared = false
 stats = {
 	name: "Test Froggit",
 	maxhp: 120,

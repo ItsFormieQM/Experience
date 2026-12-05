@@ -245,8 +245,8 @@ add_mercy = function(dmg = 0) {
 	}	
 } 
 alarm[0] = 120
-xpos = i_exists(obj_susie_actor) ? ((camx_ab+camw_ab) + 100)-(abs(sprite_width*2)):0
-ypos = i_exists(obj_hero_kris) ? (200 + camy_ab)-8:0
+xpos = i_exists(obj_susie_actor) ? ((camx_ab+camw_ab) + 100)-(abs(sprite_width*2)):camx_ab+(camw_ab/2)
+ypos = i_exists(obj_hero_kris) ? (200 + camy_ab)-8:camy_ab+(camh_ab/2)
 drag = false
 
 spdr = point_distance(x,y,xpos,ypos) / 20

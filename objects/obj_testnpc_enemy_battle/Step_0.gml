@@ -1,3 +1,6 @@
+if nowspared {
+	
+}
 if battleintro {
 	if point_distance(x,y,xpos,ypos) <= spdr {
 		battleintro = false
