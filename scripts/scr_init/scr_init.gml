@@ -101,14 +101,22 @@ function scr_init(){
 	global.flag[Flag.Story_DayState] = DayState.Evening
 	#endregion
 	// Create this son first
-	if !directory_exists($"Chapter {global.chapter}")
-	// Create 5 save directories
-	for (var i = 1; i <= 5; i++) {
-		if !directory_exists($"Chapter {global.chapter}/save{i}") {
-			directory_create($"Chapter {global.chapter}/save{i}")
+	if !directory_exists($"Chapter {global.chapter}") {
+		// Create 5 save directories
+		for (var i = 1; i <= 5; i++) {
+			if !directory_exists($"Chapter {global.chapter}/save{i}") {
+				directory_create($"Chapter {global.chapter}/save{i}")
+			}
 		}
 	}
-	
+	if os_type == os_android {
+		if !saf_directory_exists("/Chapter 1") {
+			saf_directory_create("/","Chapter 1")
+			for (var i = 1; i <= 5; i++) {
+				saf_directory_create("/Chapter 1/",$"save{i}") 
+			}
+		}
+	}
 	global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{i}/"
 	// CONTROLS
 	global.w = "W"

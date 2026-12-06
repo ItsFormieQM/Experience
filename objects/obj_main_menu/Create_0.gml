@@ -20,7 +20,7 @@ erase_file = function(file) {
 
 loaded = false
 save_files_list = function() {
-	if global.osflavor == Mobile {
+	if global.osflavor != Mobile {
 		var save_files_found = []
 		var file = noone
 		for (var i = 1; i <= max_save_files; i++) {
@@ -42,15 +42,45 @@ save_files_list = function() {
 	else {
 		
 		var save_files_found = []
-		for (var i = 0; i <= max_save_files; i++) {}
+		var sdir = $"/Chapter 1/"
+		for (var i = 1; i <= max_save_files; i++) {
+			//var temp = json_parse(saf_directory_get_contents(sdir+$"save{i}"))
+			//for (var j = 0; j < temp.file_length; j++) {
+			//	if len(temp) > 0 {
+			//		array_push(save_files_found,{location: $"/Chapter {global.chapter}/save{i}/" + "savedata.txt"})
+			//	}
+			//	else {
+			//		array_push(save_files_found,{location: noone})
+			//		break
+			//	}
+			//}
+			if saf_file_exists($"{sdir}save{i}","savedata.txt") {
+				array_push(save_files_found,{location: $"/Chapter {global.chapter}/save{i}/" + "savedata.txt"})
+			}
+			else {
+				array_push(save_files_found,{location: noone})
+			}
+		}
+		return save_files_found
 	}
 }
 get_values = function() {
 	var values = []
 	var save_files = save_files_list()
-	for (var i = 0; i < array_length(save_files); i++) {
-		var temp_value = scr_get_savefile_values(save_files[i].location)
-		array_push(values,temp_value)
+	sdm($"savefiles: {save_files}")
+	if global.osflavor != Mobile {
+		for (var i = 0; i < array_length(save_files); i++) {
+			var temp_value = scr_get_savefile_values(save_files[i].location)
+			array_push(values,temp_value)
+		}
+	}
+	else {
+		for (var i = 0; i < array_length(save_files); i++) {
+			var bru = exclusive_saf_separate(save_files[i].location)
+			sdm($"BRU: {bru}")
+			var temp_value = scr_get_savefile_values(bru[0])
+			array_push(values,temp_value)
+		}
 	}
 	return values
 }

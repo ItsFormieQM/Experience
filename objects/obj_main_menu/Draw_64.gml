@@ -31,6 +31,7 @@ draw_set_font(fnt_main)
 i = -1
 j = 0
 i++
+sdm($"values: {values}")
 if save_files[i].location != -4 {
 	var name = "Kris"
 	_x_offset = 340

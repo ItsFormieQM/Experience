@@ -90,12 +90,7 @@ function scr_save(savepoint_id){
 	file_text_close(ijson)
 }
 function saf_save(sid) {
-	if !saf_directory_exists("/Chapter 1") {
-		saf_directory_create("/","Chapter 1")
-		for (var i = 1; i <= 5; i++) {
-			saf_directory_create("/Chapter 1/",$"save{i}") 
-		}
-	}
+	
 	var fdir = $"/Chapter 1/save{global.save_index}"
 	var file = saf_file_text_open_write(fdir,"savedata.txt")
 	if saf_file_exists(fdir,"savedata.txt") {
