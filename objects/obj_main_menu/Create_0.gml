@@ -20,23 +20,30 @@ erase_file = function(file) {
 
 loaded = false
 save_files_list = function() {
-	var save_files_found = []
-	var file = noone
-	for (var i = 1; i <= max_save_files; i++) {
-		global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{i}/"
-		sdm(global.save_folder)
-		file = file_find_first(global.save_folder + "savedata.txt", fa_none)
-		if file == "" {
-			array_push(save_files_found,{location: noone})
-			file_find_next()
+	if global.osflavor == Mobile {
+		var save_files_found = []
+		var file = noone
+		for (var i = 1; i <= max_save_files; i++) {
+			global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{i}/"
+			sdm(global.save_folder)
+			file = file_find_first(global.save_folder + "savedata.txt", fa_none)
+			if file == "" {
+				array_push(save_files_found,{location: noone})
+				file_find_next()
+			}
+			else {
+				array_push(save_files_found,{location: global.save_folder + "savedata.txt"})
+				file_find_next()
+			}
 		}
-		else {
-			array_push(save_files_found,{location: global.save_folder + "savedata.txt"})
-			file_find_next()
-		}
+		file_find_close()
+		return save_files_found
 	}
-	file_find_close()
-	return save_files_found
+	else {
+		
+		var save_files_found = []
+		for (var i = 0; i <= max_save_files; i++) {}
+	}
 }
 get_values = function() {
 	var values = []
