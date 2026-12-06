@@ -74,25 +74,25 @@ function scr_get_savefile_values_saf(filename= "") {
 	}
 	var file = saf_file_text_open_read(filename,fname)
 	
-	var rm = int64(asset_get_index(string_trim(saf_file_text_read_string(file))))
-	saf_file_text_readln(file)
-	var _x = int64(saf_file_text_read_real(file))
-	saf_file_text_readln(file)
+	var rm = int64(asset_get_index(string_trim(saf_file_text_readln(file))))
 	
-	var _y = int64(saf_file_text_read_real(file))
-	saf_file_text_readln(file)
+	var _x = int64(real(saf_file_text_readln(file)))
 	
-	var custom_rm_name = string_replace_all(saf_file_text_read_string(file),"_"," ")
-	saf_file_text_readln(file)
+	
+	var _y = int64(real(saf_file_text_readln(file)))
+	//saf_file_text_readln(file)
+	
+	var custom_rm_name = string_replace_all(saf_file_text_readln(file),"_"," ")
+	//saf_file_text_readln(file)
 		
-	var oldtime = int64(saf_file_text_read_real(file))
-	saf_file_text_readln(file)
-		
-	var oldlv = int64(saf_file_text_read_real(file))
-	saf_file_text_readln(file)
+	var oldtime = int64(real(saf_file_text_readln(file)))
 	
-	var wm_slot = int64(saf_file_text_read_real(file))
-	saf_file_text_readln(file)
+		
+	var oldlv = int64(real(saf_file_text_readln(file)))
+	
+	
+	var wm_slot = int64(real(saf_file_text_readln(file)))
+	
 	
 	saf_file_text_close(file)
 	
