@@ -58,6 +58,7 @@ if !opened_settings {
 				global.file_number = index + 1
 			}
 			else {
+				global.save_index = index + 1
 				global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{index+1}/"
 				sdm(global.save_folder)
 				var larper = instance_create_layer(0,0,"TECHNICAL",obj_fade_warp)

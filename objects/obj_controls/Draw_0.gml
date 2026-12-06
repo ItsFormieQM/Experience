@@ -69,6 +69,7 @@ else if global.osflavor == Mobile {
 	global.interacted_c = false
 	global.interacted_f = false
 	global.held_x = false
+	global.held_c = false
 	global.l_click = device_mouse_check_button_pressed(0,mb_left)
 	global.l_held = device_mouse_check_button(0,mb_left)
 	for (var i = 0; i <= 5; i++) {
@@ -204,7 +205,9 @@ else if global.osflavor == Mobile {
 			draw_rectangle(xx,yy,xx+scaler,yy+scaler,true)
 			if point_in_rectangle(mouse_x,mouse_y,xx,yy,xx+scaler,yy+scaler) {
 				global.interacted_c = device_mouse_check_button_pressed(0,mb_left)
-		
+				if global.l_held {
+					global.held_c = true
+				}
 			}
 			else {
 				global.interacted_c = false

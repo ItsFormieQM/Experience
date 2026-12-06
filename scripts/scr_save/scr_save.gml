@@ -1,4 +1,8 @@
 function scr_save(savepoint_id){
+	if global.osflavor == Mobile {
+		saf_save(savepoint_id)
+		exit
+	}
 	var filename = global.save_folder + "savedata.txt"
 	sdm(filename)
 	if file_exists(filename) {
@@ -84,4 +88,85 @@ function scr_save(savepoint_id){
 	var ijson = file_text_open_write(sjson) 
 	file_text_write_string(ijson,json_stringify(global.player_items,true))
 	file_text_close(ijson)
+}
+function saf_save(sid) {
+	if !saf_directory_exists("/Chapter 1") {
+		saf_directory_create("/","Chapter 1")
+		for (var i = 1; i <= 5; i++) {
+			saf_directory_create("/Chapter 1/",$"save{i}") 
+		}
+	}
+	var fdir = $"/Chapter 1/save{global.save_index}"
+	var file = saf_file_text_open_write(fdir,"savedata.txt")
+	if saf_file_exists(fdir,"savedata.txt") {
+		saf_file_remove(fdir,"savedata.txt")
+	}
+	// player room line 1
+	saf_file_text_write_string(file,room_get_name(room))
+	saf_file_text_writeln(file,"")
+		
+	// player x line 2
+	saf_file_text_write_real(file,obj_mainchara.x)
+	saf_file_text_writeln(file,"")
+	
+	// player y line 3
+	saf_file_text_write_real(file,obj_mainchara.y)
+	saf_file_text_writeln(file,"")
+	
+	// custom room name, ion think ts is unused btw
+	saf_file_text_write_string(file,scr_get_custom_roomname(room))
+	saf_file_text_writeln(file,"")
+	
+	// time in frames line 5
+	saf_file_text_write_real(file,global.time)
+	saf_file_text_writeln(file,"")
+	
+	// lv line 6
+	saf_file_text_write_real(file,global.lv)
+	saf_file_text_writeln(file,"")
+	
+	// slot number of the nearest warp marker line 7
+	saf_file_text_write_real(file,savepoint_id)
+	saf_file_text_writeln(file,"")
+	
+	// lines idk
+	for (var i = 0; i < len(global.hp) && i < len(global.maxhp); i++) {
+		saf_file_text_write_real(file,global.hp[i])
+		saf_file_text_writeln(file,"")
+		saf_file_text_write_real(file,global.maxhp[i])
+		saf_file_text_writeln(file,"")
+	}
+	saf_file_text_write_string(file,"end of hp")
+	saf_file_text_writeln(file,"")
+	
+	// itemer
+	for (var i = 0; i < len(global.player_items); i++) {
+		saf_file_text_write_string(file,global.player_items[i])
+		saf_file_text_writeln(file,"")
+	}
+	saf_file_text_close(file)
+	// FLAGS SAVING
+	
+	if saf_file_exists(fdir,"flags.txt") {
+		saf_file_remove(fdir,"flags.txt")
+	}
+	
+	file = saf_file_text_open_write(fdir,"flags.txt")
+	for (var i = 0; i < Flag.COUNT; i++) {
+		if !is_bool(global.flag[i]) {
+			if i == 11 {
+				saf_file_text_write_string(file,global.flags_name[i] + ": "+ string("false"))
+				saf_file_text_writeln(file,"")
+			}
+			else {
+				saf_file_text_write_string(file,global.flags_name[i] + ": "+ string(global.flag[i]))
+				saf_file_text_writeln(file,"")
+			}
+		}
+		else {
+			saf_file_text_write_string(file,global.flags_name[i] + ": "+ string(global.flag[i] ? "true":"false"))
+			saf_file_text_writeln(file,"")
+		}
+	}
+	saf_file_text_close(file)
 }

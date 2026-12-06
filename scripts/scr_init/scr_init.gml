@@ -7,8 +7,7 @@ function scr_init(){
 	global.rooms = []
 	global.cbmessage = []
 	global.battlegroup = 0
-	
-	
+	global.save_index = 0
 	global.lang = Language.en
 	var rm = room_first 
 	while rm != -1 {

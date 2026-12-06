@@ -7,7 +7,12 @@ global.is_fs = false
 global.langchoice = Language.en
 scr_load_preferences()
 scr_init()
-room_goto(room_gaster)
+if global.osflavor != Mobile {
+	room_goto(room_gaster)
+}
+else {
+	instance_create(0,0,OBJ_System)
+}
 texture_prefetch("Default")
 hascontroller = false
 enableautoz = false
@@ -26,13 +31,3 @@ var env = environment_get_variable("formerhyde")
 if env == "1" {
 	global.debug = true
 }
-function test(_name,_age) constructor {
-	name = _name
-	age = _age
-	static print = function(_msg) {
-		sdm(_msg + $" : Sent from {name} with id {age}")
-	}
-}
-gooner1 = new test("67",2)
-gooner2= new test("68",3)
-gooner3 = new test("69",4)
