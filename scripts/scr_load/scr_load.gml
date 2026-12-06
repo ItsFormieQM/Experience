@@ -1,5 +1,8 @@
 function scr_load(){
-	
+	if global.osflavor == Mobile {
+		scr_saf_load()
+		exit
+	}
 	try {
 		var filename = global.save_folder + "savedata.txt"
 	
@@ -122,11 +125,9 @@ function scr_load(){
 		room_goto(ri)
 	}
 	display_set_timing_method(tm_sleep)
-	display_set_sleep_margin(30);
-
-	// 3. Re-request the 60 FPS cap
-	game_set_speed(60, gamespeed_fps);
-	//instance_create(obj_mainchara.x,obj_mainchara.y,obj_warp, {target_marker_slot: wm_slot, target_room: rm, is_onload: true})
-	//random_set_seed(global.flag[Flag.Game_Seed],true)
+	display_set_sleep_margin(30)
+	game_set_speed(60, gamespeed_fps)
+}
+function scr_saf_load() {
 	
 }

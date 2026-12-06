@@ -169,4 +169,12 @@ function saf_save(sid) {
 		}
 	}
 	saf_file_text_close(file)
+	if saf_file_exists(fdir,"items.json") {
+		saf_file_remove(fdir,"items.json")
+		
+	}
+	saf_file_create(fdir,"items.json","application/json")
+	file = saf_file_text_open_write(fdir,"items.json")
+	saf_file_text_write_string(file,json_stringify(global.player_items,true))
+	saf_file_text_close(file)
 }
