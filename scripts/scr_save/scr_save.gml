@@ -109,7 +109,7 @@ function saf_save(sid) {
 	saf_file_text_writeln(file,"")
 	
 	// custom room name, ion think ts is unused btw
-	saf_file_text_write_string(file,scr_get_custom_roomname(room))
+	saf_file_text_write_string(file,string_replace_all(scr_get_custom_roomname(room)," ","_"))
 	saf_file_text_writeln(file,"")
 	
 	// time in frames line 5

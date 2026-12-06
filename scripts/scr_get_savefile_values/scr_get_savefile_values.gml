@@ -59,7 +59,9 @@ function scr_get_savefile_values_saf(filename= "") {
 	if filename = "" || is_undefined(filename){
 		filename = $"/Chapter 1/save{global.save_index}"
 	}
+	sdm($"filename gettersaf: {filename}")
 	if !saf_file_exists(filename,fname) {
+		sdm("fro should run son")
 		return [
 			0,//rm,
 			0,
@@ -72,24 +74,24 @@ function scr_get_savefile_values_saf(filename= "") {
 	}
 	var file = saf_file_text_open_read(filename,fname)
 	
-	var rm = saf_file_text_read_real(file)
+	var rm = int64(asset_get_index(string_trim(saf_file_text_read_string(file))))
 	saf_file_text_readln(file)
-	var _x = saf_file_text_read_real(file)
-	saf_file_text_readln(file)
-	
-	var _y = saf_file_text_read_real(file)
+	var _x = int64(saf_file_text_read_real(file))
 	saf_file_text_readln(file)
 	
-	var custom_rm_name = saf_file_text_read_string(file)
+	var _y = int64(saf_file_text_read_real(file))
+	saf_file_text_readln(file)
+	
+	var custom_rm_name = string_replace_all(saf_file_text_read_string(file),"_"," ")
 	saf_file_text_readln(file)
 		
-	var oldtime = saf_file_text_read_real(file)
+	var oldtime = int64(saf_file_text_read_real(file))
 	saf_file_text_readln(file)
 		
-	var oldlv = saf_file_text_read_real(file)
+	var oldlv = int64(saf_file_text_read_real(file))
 	saf_file_text_readln(file)
 	
-	var wm_slot = saf_file_text_read_real(file)
+	var wm_slot = int64(saf_file_text_read_real(file))
 	saf_file_text_readln(file)
 	
 	saf_file_text_close(file)
