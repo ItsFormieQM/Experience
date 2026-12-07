@@ -175,3 +175,7 @@ function boolstr(inp) {
 function safe_execute() {
 	
 }
+function int(str) {
+	var temp = real(str)
+	return int64(temp)
+}

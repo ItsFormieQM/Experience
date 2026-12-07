@@ -49,7 +49,8 @@ public class IOStream {
 
     public String file_text_readln(double _index) {
         int index = (int) _index;
-        return textFiles.get(index).readln();
+        String line = textFiles.get(index).readln();
+        return line.trim();
     }
 
     public void file_text_write_real(double _index, double _value) {

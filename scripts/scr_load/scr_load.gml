@@ -152,42 +152,42 @@ function scr_saf_load() {
 		}
 	
 		var file = saf_file_text_open_read(fdir,fname)
-		var rm = asset_get_index(saf_file_text_read_string(file))
+		var rm = asset_get_index(saf_file_text_readln(file))
 		if rm == -1 {
 			c_error("wtf")
 			exit
 		}
-		saf_file_text_readln("")
-	
-		obj_mainchara.goto_x = saf_file_text_read_real(file)
-		saf_file_text_readln("")
-	
-		obj_mainchara.goto_y = saf_file_text_read_real(file)
-		saf_file_text_readln("")
-	
-		saf_file_text_readln("")
 		
-		global.time = saf_file_text_read_real(file)
+	
+		obj_mainchara.goto_x = int(saf_file_text_readln(file))
+		
+	
+		obj_mainchara.goto_y = int(saf_file_text_readln(file))
+		
+	
+		
+		
+		global.time = int(saf_file_text_readln(file))
 		global.oldtime = global.time
-		saf_file_text_readln("")
-		
-		global.lv = saf_file_text_read_real(file)
-		saf_file_text_readln("")
 	
-		var wm_slot = saf_file_text_read_real(file)
-		saf_file_text_readln("")
+		
+		global.lv = int(saf_file_text_readln(file))
+		
+	
+		var wm_slot = int(saf_file_text_readln(file))
+		
 		var i = 0
 		while true {
-			var hp = saf_file_text_read_real(file)
+			var hp = int(saf_file_text_readln(file))
 				
-			saf_file_text_readln(file)
+			
 			if hp == floor(0) {
 				
 				break
 			}
 			
-			var maxhp = saf_file_text_read_real(file)
-			saf_file_text_readln("")
+			var maxhp = int(saf_file_text_readln(file))
+			
 			
 			if maxhp == floor(0) {
 				
@@ -200,13 +200,14 @@ function scr_saf_load() {
 		}
 		
 		file_text_close(file)
-		return
-		filename = global.save_folder + "flags.json"
-		if file_exists(filename) {
-			file = file_text_open_read(filename)
+		
+		
+		fname = "flags.txt"
+		if saf_file_exists(fdir,fname) {
+			file = saf_file_text_open_read(fdir,fname)
 			for (i = 0; i <= Flag.COUNT; i++) {
 				var sanitized_value = ""
-				var value = file_text_read_string(file)
+				var value = saf_file_text_readln(file)
 			
 				for (var j = 1; j <= string_length(value); j++) {
 					if string_char_at(value,j) == " " {
@@ -216,7 +217,7 @@ function scr_saf_load() {
 						break
 					}
 				}
-				file_text_readln(file)
+				
 				if string_canbe_int(sanitized_value) {
 					sanitized_value = real(sanitized_value)
 				}
@@ -227,22 +228,26 @@ function scr_saf_load() {
 				global.flag[i] = sanitized_value
 			}
 			file_text_close(file)
-			
 		}
-		var sjson = global.save_folder + "items.json"
-		if file_exists(sjson) {
-			var jbuffer = buffer_load(sjson)
-			var content = buffer_read(jbuffer,buffer_string)
+		
+		fname = "items.json"
+		if saf_file_exists(fdir,fname) {
+			var jstr = ""
+			file = saf_file_text_open_read(fdir,fname)
+			while !saf_file_text_eof(file) {
+				jstr += saf_file_text_readln(file)
+			}
+			saf_file_text_close(file)
+			
+			var content = json_parse(jstr)
 			try {
 				
-				global.player_items = json_parse(content)
+				global.player_items = content
 				
 			}
 			catch (ex) {
-				
+				c_error("error in the items json thing", true)
 			}
-			
-			buffer_delete(jbuffer)
 		}
 		instance_create(obj_mainchara.x,obj_mainchara.y,obj_warp, {target_marker_slot: wm_slot, target_room: rm, is_onload: true})
 		random_set_seed(global.flag[Flag.Game_Seed],true)
