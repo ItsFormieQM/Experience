@@ -11,7 +11,7 @@ upspr = spr_noelle_npc_u
 downspr = spr_noelle_npc_d
 leftspr = spr_noelle_npc_l
 rightspr = spr_noelle_npc_r
-realobject = obj_mainchara
+realobject = noone
 sp = 2.5 / global.deltatime
 image_speed = 0
 dir = 0
@@ -26,7 +26,7 @@ jump_state = false
 rot = 0
 image_xscale = obj_mainchara.image_xscale
 image_yscale = obj_mainchara.image_yscale
-actorid = Actors.Gaster
+actorid = Actors.Noelle
 insert_self = function() {
 	for (var i = 0; i < array_length(global.actors); i++) {
 		if global.actors[i] == noone {
