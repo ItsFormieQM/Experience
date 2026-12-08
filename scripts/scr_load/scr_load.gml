@@ -253,6 +253,7 @@ function scr_saf_load() {
 		sdm("fucked")
 		snd_play(snd_error,6)
 		room_goto(ri)
+		c_error("fucked",true)
 	}
 	display_set_timing_method(tm_sleep)
 	display_set_sleep_margin(30)
