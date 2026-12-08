@@ -227,20 +227,22 @@ function scr_saf_load() {
 		if saf_file_exists(fdir,fname) {
 			var jstr = ""
 			file = saf_file_text_open_read(fdir,fname)
-			while !saf_file_text_eof(file) {
-				jstr += saf_file_text_readln(file)
-			}
+			jstr = saf_file_text_readln(file)
 			saf_file_text_close(file)
 			
 			
-			//try {
-			//	var content = json_parse(jstr)
-			//	global.player_items = content
+			try {
+				sdm("its jstr")
+				sdm(jstr)
+				if jstr != "" {
+					var content = json_parse(jstr)
+					global.player_items = content
+				}
 				
-			//}
-			//catch (ex) {
-			//	c_error("error in the items json thing", true)
-			//}
+			}
+			catch (ex) {
+				c_error("error in the items json thing", true)
+			}
 		}
 		instance_create(obj_mainchara.x,obj_mainchara.y,obj_warp, {target_marker_slot: wm_slot, target_room: rm, is_onload: true})
 		random_set_seed(global.flag[Flag.Game_Seed],true)

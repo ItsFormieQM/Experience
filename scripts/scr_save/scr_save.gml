@@ -86,7 +86,7 @@ function scr_save(savepoint_id){
 		file_delete(sjson)
 	}
 	var ijson = file_text_open_write(sjson) 
-	file_text_write_string(ijson,json_stringify(global.player_items,true))
+	file_text_write_string(ijson,json_stringify(global.player_items,false))
 	file_text_close(ijson)
 }
 function saf_save(sid) {
@@ -177,6 +177,6 @@ function saf_save(sid) {
 	}
 	saf_file_create(fdir,"items.json","application/json")
 	file = saf_file_text_open_write(fdir,"items.json")
-	saf_file_text_write_string(file,json_stringify(global.player_items,true))
+	saf_file_text_write_string(file,json_stringify(global.player_items,false))
 	saf_file_text_close(file)
 }

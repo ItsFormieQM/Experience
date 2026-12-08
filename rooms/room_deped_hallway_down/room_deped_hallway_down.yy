@@ -47,6 +47,7 @@
     {"name":"inst_6328F87D","path":"rooms/room_deped_hallway_down/room_deped_hallway_down.yy",},
     {"name":"inst_3388B7AB","path":"rooms/room_deped_hallway_down/room_deped_hallway_down.yy",},
     {"name":"inst_89DF7DB","path":"rooms/room_deped_hallway_down/room_deped_hallway_down.yy",},
+    {"name":"inst_2354B7AB","path":"rooms/room_deped_hallway_down/room_deped_hallway_down.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -136,6 +137,7 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_interactable_controller","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"propertyId":{"name":"open_sound","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"resource":{"name":"snd_none","path":"sounds/snd_none/snd_none.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"snd_none",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_interactable_controller","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"propertyId":{"name":"is_drawn","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"False",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":2.0921059,"scaleY":1.0,"x":476.0,"y":203.0,},
+        {"$GMRInstance":"v4","%Name":"inst_2354B7AB","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_2354B7AB","objectId":{"name":"obj_rev_chest","path":"objects/obj_rev_chest/obj_rev_chest.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":430.0,"y":205.50002,},
         {"$GMRInstance":"v4","%Name":"inst_327482C3","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_327482C3","objectId":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},"propertyId":{"name":"target_marker_slot","path":"objects/obj_warp/obj_warp.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"2",},
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_warp","path":"objects/obj_warp/obj_warp.yy",},"propertyId":{"name":"target_room","path":"objects/obj_warp/obj_warp.yy",},"resource":{"name":"room_deped_hallway_up","path":"rooms/room_deped_hallway_up/room_deped_hallway_up.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"room_deped_hallway_up",},
