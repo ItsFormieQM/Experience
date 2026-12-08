@@ -16,6 +16,7 @@ function ossafe_fs_switch() {
 	}
 	keyboard_key_press(vk_f4) 
 	keyboard_key_release(vk_f4)
+	scr_save_preferences()
 }
 function ossafe_get_fsstate() {
 	if global.osflavor != PC {
@@ -75,12 +76,27 @@ function scr_translate_enum_lang(num) {
 
 	}
 }
+function scr_fps_handler() {
+	var fps_list = [
+		30,
+		60,
+		120,
+		
+	]
+	global.fframescale++
+	if global.fframescale >= len(fps_list) {
+		global.fframescale = 1
+	}
+	game_set_speed(fps_list[global.fframescale],gamespeed_fps)
+	scr_save_preferences()
+}
 function scr_get_settings() {
 	var setts = [
 		new Setting_Option("Language: ", scr_translate_enum_lang(global.lang), scr_language_switcher),
 		new Setting_Option("Fullscreen: ", boolstr(ossafe_get_fsstate()), ossafe_fs_switch),
 		new Setting_Option("Volume Multiplier: ",string(global.volnum)+"x",volume_changer),
 		new Setting_Option("Low detail mode: ",boolstr(global.ldm), ldm),
+		new Setting_Option("FPS: ",fps,scr_fps_handler)
 	]
 	return setts
 }

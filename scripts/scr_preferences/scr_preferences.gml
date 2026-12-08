@@ -8,6 +8,8 @@ function scr_save_preferences(){
 	ini_write_string("Settings","Profanity",global.setting_profanity ? "ON":"OFF")
 	ini_write_string("Settings","Language",global.lang)
 	ini_write_string("Settings","Language (Descriptive)",scr_translate_enum_lang(global.lang))
+	ini_write_string("Settings","FPS", game_get_speed(gamespeed_fps))
+	ini_write_string("Settings","Frame Scale", framescale)
 	ini_close()
 }
 function scr_load_preferences(){
@@ -22,5 +24,8 @@ function scr_load_preferences(){
 		global.setting_profanity = false
 	}
 	global.langchoice = ini_read_real("Settings","Language",Language.en)
+	game_set_speed(ini_read_real("Settings","FPS",60),gamespeed_fps)
+	framescale = int(ini_read_real("Settings","Frame Scale","1"))
+	
 	ini_close()
 }

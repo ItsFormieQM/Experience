@@ -11,8 +11,13 @@ function cmd_load(file = 1){
 	if file <= 0 {
 		file = 1
 	}
-	
-	global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{file}/"
+	if global.osflavor != Mobile {
+		global.save_folder = $"{game_save_id}Chapter {global.chapter}/save{file}/"
+	}
+	else {
+		global.save_folder = $"/Chapter {global.chapter}/save{file}"
+	}
+	sdm(global.save_folder)
 	scr_load()  
 	return 0
 }

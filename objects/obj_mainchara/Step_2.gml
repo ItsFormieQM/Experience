@@ -6,7 +6,8 @@ if !global.flag[Flag.On_Battle] && !global.cutscene {
 	var cam_y = camera_get_view_y(cam)
 	var tx = x - (cam_w / 2)
 	var ty = y - (cam_h / 2)
-
+	x = round(x)
+	y = round(y)
 	//tx = clamp(tx,0,room_width - cam_w)
 	//if instance_exists(obj_carrybird) {
 	//	if !obj_carrybird.active {

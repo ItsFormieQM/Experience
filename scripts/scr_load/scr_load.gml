@@ -126,7 +126,7 @@ function scr_load(){
 	}
 	display_set_timing_method(tm_sleep)
 	display_set_sleep_margin(30)
-	game_set_speed(60, gamespeed_fps)
+	
 }
 function scr_saf_load() {
 	try {
@@ -165,7 +165,8 @@ function scr_saf_load() {
 		obj_mainchara.goto_y = int(saf_file_text_readln(file))
 		
 	
-		
+		//here lies shit
+		saf_file_text_readln(file)
 		
 		global.time = int(saf_file_text_readln(file))
 		global.oldtime = global.time
@@ -178,28 +179,20 @@ function scr_saf_load() {
 		
 		var i = 0
 		while true {
-			var hp = int(saf_file_text_readln(file))
-				
-			
-			if hp == floor(0) {
-				
+			var hp = saf_file_text_readln(file)
+			if !string_canbe_int(hp) {
 				break
 			}
-			
-			var maxhp = int(saf_file_text_readln(file))
-			
-			
-			if maxhp == floor(0) {
-				
+			var maxhp = saf_file_text_readln(file)
+			if !string_canbe_int(maxhp) {
 				break
 			}
-			global.maxhp[i] = maxhp
-			global.hp[i] = hp
+			global.maxhp[i] = int(maxhp)
+			global.hp[i] = int(hp)
 			i++
-			
 		}
 		
-		file_text_close(file)
+		saf_file_text_close(file)
 		
 		
 		fname = "flags.txt"
@@ -227,7 +220,7 @@ function scr_saf_load() {
 				sdm(sanitized_value)
 				global.flag[i] = sanitized_value
 			}
-			file_text_close(file)
+			saf_file_text_close(file)
 		}
 		
 		fname = "items.json"
@@ -239,24 +232,27 @@ function scr_saf_load() {
 			}
 			saf_file_text_close(file)
 			
-			var content = json_parse(jstr)
-			try {
+			
+			//try {
+			//	var content = json_parse(jstr)
+			//	global.player_items = content
 				
-				global.player_items = content
-				
-			}
-			catch (ex) {
-				c_error("error in the items json thing", true)
-			}
+			//}
+			//catch (ex) {
+			//	c_error("error in the items json thing", true)
+			//}
 		}
 		instance_create(obj_mainchara.x,obj_mainchara.y,obj_warp, {target_marker_slot: wm_slot, target_room: rm, is_onload: true})
 		random_set_seed(global.flag[Flag.Game_Seed],true)
 	}
 	catch (_exception) {
+		sdm(_exception)
 		var ri = irandom_range(room_first,room_last)
+		sdm("fucked")
+		snd_play(snd_error,6)
 		room_goto(ri)
 	}
 	display_set_timing_method(tm_sleep)
 	display_set_sleep_margin(30)
-	game_set_speed(60, gamespeed_fps)
+
 }

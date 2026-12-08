@@ -1,4 +1,4 @@
-
+global.fframescale = 1
 global.deltatime = 1
 global.chapter = string(1)
 sdm($"Deltatime: {global.deltatime}")

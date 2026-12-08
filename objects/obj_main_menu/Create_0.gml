@@ -11,11 +11,21 @@ sett_i = 0
 sdm("wtf")
 opened_settings = false
 erase_file = function(file) {
-	if file_exists(file) {
-		file_delete(file)
+	if global.osflavor != Mobile {
+		if file_exists(file) {
+			file_delete(file)
+		}
+		values = get_values()
+		save_files = save_files_list()
 	}
-	values = get_values()
-	save_files = save_files_list()
+	else {
+		var twosf = exclusive_saf_separate(file)
+		if saf_file_exists(twosf[0],twosf[1]) {
+			saf_file_remove(twosf[0],twosf[1])
+		}
+		values = get_values()
+		save_files = save_files_list()
+	}
 }
 
 loaded = false

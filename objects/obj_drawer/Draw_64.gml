@@ -446,7 +446,7 @@ if global.held_c || global.interacted_x {
 	}
 }
 else {
-	if timer / global.deltatime >= delay && !stop_draw {
+	if timer / global.deltatime >= delay*framescale && !stop_draw {
 		index++
 		if string_char_at(test_string, index) == "/" {
 			if string_char_at(test_string,index+1) == "S" {

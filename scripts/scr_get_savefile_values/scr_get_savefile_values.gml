@@ -74,11 +74,10 @@ function scr_get_savefile_values_saf(filename= "") {
 	}
 	var file = saf_file_text_open_read(filename,fname)
 	
-	var rm = int64(asset_get_index(string_trim(saf_file_text_readln(file))))
+	var rm = int64(asset_get_index(saf_file_text_readln(file)))
 	
-	var _x = int64(real(saf_file_text_readln(file)))
-	
-	
+	sdm("pls help me")
+	var _x = int(saf_file_text_readln(file))
 	var _y = int64(real(saf_file_text_readln(file)))
 	//saf_file_text_readln(file)
 	
@@ -119,6 +118,10 @@ function exclusive_saf_separate(str) {
 		temp += strat(str,i)
 		i--
 	}
+	var ptemp = ""
+	//for (var k = 0; k <= len(temp);k++) {
+		
+	//} 
 	sdm($"strcpy: {[string_copy(str,1,i),temp]}")
-	return [string_copy(str,1,i-1)]
+	return [string_copy(str,1,i-1),string_copy(str,i+1,len(str)-i)]
 }

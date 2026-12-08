@@ -1,5 +1,5 @@
 if image_alpha < 1 && !ran{
-	image_alpha += rate
+	image_alpha += rate / framescale
 }
 if image_alpha >= 1 {
 	done = true	
@@ -9,7 +9,7 @@ if done {
 	
 }
 if fadeout {
-	image_alpha -= fadeout_rate
+	image_alpha -= fadeout_rate / framescale
 }
 
 

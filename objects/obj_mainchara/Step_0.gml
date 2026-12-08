@@ -52,14 +52,14 @@ if !global.flag[Flag.On_Battle] {
 			}
 			if global.a_held {
 				
-				x -= sp / global.deltatime
+				x -= sp / framescale
 				image_speed = floor(sp / (global.deltatime * 2)) 
 				dir = Left
 				previnp = dir
 				if !noclip
 					if place_meeting(x - 1,y,obj_wall) {
 			
-						x += sp / global.deltatime
+						x += sp / framescale
 						previnp = noone
 						global.a_held = false
 					}
@@ -67,34 +67,34 @@ if !global.flag[Flag.On_Battle] {
 			}
 			
 			else if global.d_held {
-				x += sp / global.deltatime
+				x += sp / framescale
 				image_speed = floor(sp / (global.deltatime * 2)) 
 				dir = Right
 				previnp = dir
 				if !noclip
 					if place_meeting(x + 1,y,obj_wall) {
-						x -= sp / global.deltatime
+						x -= sp / framescale
 						previnp = noone
 						global.d_held = false
 					}
 		
 			}
 			if global.w_held {
-				y -= sp / global.deltatime
+				y -= sp / framescale
 				image_speed = floor(sp / (global.deltatime * 2)) 
 				dir = Up
 				previnp = dir
 				if !noclip
 					if place_meeting(x,y - 1,obj_wall) {
 			
-						y += sp / global.deltatime
+						y += sp / framescale
 						previnp = noone
 						global.w_held = false
 					}
 		
 			}
 			else if global.s_held {
-				y += sp / global.deltatime 
+				y += sp / framescale
 				image_speed = floor(sp / (global.deltatime * 2)) 
 				dir = Down
 				previnp = dir
@@ -102,7 +102,7 @@ if !global.flag[Flag.On_Battle] {
 				if !noclip
 					if place_meeting(x,y + 1,obj_wall) {
 			
-						y -= sp / global.deltatime
+						y -= sp / framescale
 						previnp = noone
 						global.s_held = false
 					}
@@ -158,7 +158,7 @@ if !global.flag[Flag.On_Battle] {
 	
 }
 if image_index != 0 {
-	timer++	
+	timer += 1 / framescale
 }	
 
 

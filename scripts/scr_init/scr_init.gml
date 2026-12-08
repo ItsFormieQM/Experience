@@ -9,6 +9,9 @@ function scr_init(){
 	global.battlegroup = 0
 	global.save_index = 0
 	global.lang = Language.en
+	
+	
+	#macro framescale global.fframescale
 	var rm = room_first 
 	while rm != -1 {
 		var info = room_get_info(rm)
@@ -27,7 +30,7 @@ function scr_init(){
 	display_set_sleep_margin(20)
 	
 	
-	game_set_speed(60, gamespeed_fps)
+
 
 	// Normal Battle
 	global.normalbattle_enemyinst = []
@@ -233,20 +236,21 @@ function scr_init(){
 	
 }
 
-
-exception_unhandled_handler(function(ex) {
-	var rn = date_current_datetime()
-	if !directory_exists("logs") {
-		directory_create("logs")
-	}
-	//var filer = file_text_open_write($"logs/log_{date_get_month_name(date_get_month(rn))} {date_get_day(rn)}, {date_get_year(rn)}_{date_get_hour(rn) % 12 == 0 ?12: date_get_hour(rn) % 12}{date_get_hour(rn) >= 12 ? }PM{:}AMh{date_get_minute(rn)}min{date_get_second(rn)}s{date_get_second(rn)/1000}ms.txt")
-	snd_play(snd_error)
+if os_type == os_windows {
+	exception_unhandled_handler(function(ex) {
+		var rn = date_current_datetime()
+		if !directory_exists("logs") {
+			directory_create("logs")
+		}
+		//var filer = file_text_open_write($"logs/log_{date_get_month_name(date_get_month(rn))} {date_get_day(rn)}, {date_get_year(rn)}_{date_get_hour(rn) % 12 == 0 ?12: date_get_hour(rn) % 12}{date_get_hour(rn) >= 12 ? }PM{:}AMh{date_get_minute(rn)}min{date_get_second(rn)}s{date_get_second(rn)/1000}ms.txt")
+		snd_play(snd_error)
 	
-    sdm("================== LOGIC ERROR ===================")
-    sdm(ex.longMessage)
-    sdm("==================================================")
-	cmd_save_cmd_history()
-    show_message(ex.longMessage)
-	game_end(-666)
-    return 666
-})
+	    sdm("================== LOGIC ERROR ===================")
+	    sdm(ex.longMessage)
+	    sdm("==================================================")
+		cmd_save_cmd_history()
+	    show_message(ex.longMessage)
+		game_end(-666)
+	    return 666
+	})
+}
