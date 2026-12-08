@@ -36,6 +36,8 @@ savepoint_id = 0
 values = scr_get_savefile_values("")
 visible = false
 saved = false
+lagreduce = false
+values = scr_get_savefile_values()
 beginsave = function() {
 	return
 	saveman = instance_create(0,0,obj_savemanager)

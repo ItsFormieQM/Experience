@@ -1,5 +1,8 @@
 if visible {
-	
+	if !lagreduce {
+		values = scr_get_savefile_values()
+		lagreduce = true
+	}
 	
 	global.canmove = false
 	if !file_saved && canmove {
@@ -17,6 +20,7 @@ if visible {
 			visible = false
 			global.canmove = true
 			global.interacted = false
+			lagreduce = false
 			exit
 		}
 		if i == 0 {
@@ -28,7 +32,7 @@ if visible {
 			visible = false
 			global.canmove = true
 			global.interacted = false
-			
+			lagreduce = false
 		}
 		
 	}
