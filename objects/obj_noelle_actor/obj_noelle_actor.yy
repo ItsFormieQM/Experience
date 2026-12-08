@@ -2,7 +2,6 @@
   "$GMObject":"",
   "%Name":"obj_noelle_actor",
   "eventList":[
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
@@ -12,7 +11,10 @@
     "name":"Noelle",
     "path":"folders/Real/Objects/Characters/Noelle.yy",
   },
-  "parentObjectId":null,
+  "parentObjectId":{
+    "name":"obj_cutscene_actor_parent",
+    "path":"objects/obj_cutscene_actor_parent/obj_cutscene_actor_parent.yy",
+  },
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
@@ -31,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_noelle_npc_u",
-    "path":"sprites/spr_noelle_npc_u/spr_noelle_npc_u.yy",
+    "name":"spr_noelle_npc_d",
+    "path":"sprites/spr_noelle_npc_d/spr_noelle_npc_d.yy",
   },
   "spriteMaskId":null,
   "visible":true,

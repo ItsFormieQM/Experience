@@ -7,7 +7,7 @@ if room == room_deped_hallway_down {
 	if !school_day2 && global.flag[Flag.Story_DaysPassed] >= 2 && global.flag[Flag.Story_Day2Intro_School]{
 		if global.prev_room == room_kris_house_entry {
 			school_day2 = true
-			instance_create(0,0,obj_cutscener_day2_school)
+			instance_create(0,0,obj_cutscener_test_day2_school)
 			instance_destroy(obj_mus_manager)
 		}
 		

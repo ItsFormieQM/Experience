@@ -1,6 +1,6 @@
 {
   "$GMObject":"",
-  "%Name":"obj_cutscener_day2_school",
+  "%Name":"obj_cutscener_test_day2_school_postd",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
@@ -8,15 +8,13 @@
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":1,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":12,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":3,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":5,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
-    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":76,"eventType":8,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_cutscener_day2_school",
+  "name":"obj_cutscener_test_day2_school_postd",
   "overriddenProperties":[],
   "parent":{
-    "name":"Used",
-    "path":"folders/Real/Cutscenes/Objects/Cutscenes/Used.yy",
+    "name":"unused",
+    "path":"folders/Real/Cutscenes/Objects/Cutscenes/unused.yy",
   },
   "parentObjectId":{
     "name":"obj_cutscener_rdhd",
@@ -44,5 +42,5 @@
     "path":"sprites/spr_cutscene/spr_cutscene.yy",
   },
   "spriteMaskId":null,
-  "visible":true,
+  "visible":false,
 }

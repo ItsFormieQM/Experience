@@ -25,7 +25,7 @@ if check == "room_drw" {
 //	shader_reset()
 //}
 if room == room_deped_hallway_down && global.flag[Flag.Story_FightingSusie_1] == true {
-	instance_create(860,250,obj_cutscener_day2_school_postd)
+	instance_create(860,250,obj_cutscener_test_day2_school_postd)
 }
 if room == room_deped_hallway_down {
 	if global.prev_room == room_kris_house_entry {

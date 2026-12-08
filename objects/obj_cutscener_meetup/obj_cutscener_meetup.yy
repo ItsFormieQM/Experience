@@ -1,6 +1,6 @@
 {
   "$GMObject":"",
-  "%Name":"obj_cutscener_day2_school_postd",
+  "%Name":"obj_cutscener_meetup",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
@@ -10,7 +10,7 @@
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":3,"eventType":7,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_cutscener_day2_school_postd",
+  "name":"obj_cutscener_meetup",
   "overriddenProperties":[],
   "parent":{
     "name":"Used",
