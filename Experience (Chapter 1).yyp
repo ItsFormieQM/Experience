@@ -100,6 +100,7 @@
   "IncludedFiles":[
     {"$GMIncludedFile":"","%Name":"lang_ceb.json","CopyToMask":-1,"filePath":"datafiles","name":"lang_ceb.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"lang_en_ui.json","CopyToMask":-1,"filePath":"datafiles","name":"lang_en_ui.json","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"translatesv.py","CopyToMask":-1,"filePath":"datafiles/qol","name":"translatesv.py","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"zoo_1.mp4","CopyToMask":-1,"filePath":"datafiles/video","name":"zoo_1.mp4","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"zoo_2.mp4","CopyToMask":-1,"filePath":"datafiles/video","name":"zoo_2.mp4","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"zoo_3.mp4","CopyToMask":-1,"filePath":"datafiles/video","name":"zoo_3.mp4","resourceType":"GMIncludedFile","resourceVersion":"2.0",},

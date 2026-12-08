@@ -19,9 +19,15 @@ erase_file = function(file) {
 		save_files = save_files_list()
 	}
 	else {
+		sdm("filerr")
+		sdm(file)
 		var twosf = exclusive_saf_separate(file)
+		sdm("twosf")
+		sdm(twosf)
 		if saf_file_exists(twosf[0],twosf[1]) {
-			saf_file_remove(twosf[0],twosf[1])
+			//saf_file_remove(twosf[0],twosf[1])
+			saf_directory_remove(twosf[0])
+			
 		}
 		values = get_values()
 		save_files = save_files_list()

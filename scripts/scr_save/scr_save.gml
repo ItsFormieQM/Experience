@@ -92,10 +92,17 @@ function scr_save(savepoint_id){
 function saf_save(sid) {
 	
 	var fdir = $"/Chapter 1/save{global.save_index}"
-	var file = saf_file_text_open_write(fdir,"savedata.txt")
-	if saf_file_exists(fdir,"savedata.txt") {
-		saf_file_remove(fdir,"savedata.txt")
+	
+	if saf_directory_exists(fdir) {
+		var tfdir = $"/Chapter 1"
+		saf_directory_remove(fdir)
+		saf_directory_create(tfdir, $"save{global.save_index}")
 	}
+	else {
+		var tfdir = $"/Chapter 1"
+		saf_directory_create(tfdir, $"save{global.save_index}")
+	}
+	var file = saf_file_text_open_write(fdir,"savedata.txt")
 	// player room line 1
 	saf_file_text_write_string(file,room_get_name(room))
 	saf_file_text_writeln(file,"")
