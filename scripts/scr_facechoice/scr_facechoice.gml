@@ -41,3 +41,15 @@ function scr_facechoice(choice){
 	}
 
 }
+function scr_susieface_offset() {
+	var display_scale = (surface_get_width(application_surface) / camw_ab)
+	var finalx = (round((((88 * 4) + 0) * display_scale)) / display_scale)
+	var finaly = 960 /2 + 85
+				
+	for (var i = 0; i < array_length(global.msg); i++) {
+		global.xx_offset[i] = finalx - 32
+		global.yy_offset[i] = finaly
+		global.xx_offset_spriter[i] =( 35 + (sprite_get_width(spr_susie_bangs_face) / 3)) - 3
+		global.yy_offset_spriter[i] = (175 * 2) - 6
+	}
+}

@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":12.8,
+  "duration":25.6,
   "exportDir":"",
   "name":"mus_patchubun",
   "parent":{

@@ -72,11 +72,11 @@ function typersnd_play(typersnd = noone,handle = noone){
 		
 		
 		if typersnd == snd_txtsus || typersnd == snd_testtalk || typersnd == snd_txt1{
-			handle = audio_play_sound(typersnd,1,false,1.5)
+			handle = audio_play_sound(typersnd,1,false,1)
 		}
 		else {
 			audio_stop_sound(typersnd)
-			handle = audio_play_sound(typersnd,1,false,1.5)
+			handle = audio_play_sound(typersnd,1,false,1.2)
 		}
 		
 	}
