@@ -87,7 +87,7 @@ function scr_fps_handler() {
 	if global.fframescale >= len(fps_list) {
 		global.fframescale = 1
 	}
-	game_set_speed(fps_list[global.fframescale],gamespeed_fps)
+	game_set_speed(fps_list[floor(global.fframescale)],gamespeed_fps)
 	scr_save_preferences()
 }
 function scr_get_settings() {
@@ -96,7 +96,7 @@ function scr_get_settings() {
 		new Setting_Option("Fullscreen: ", boolstr(ossafe_get_fsstate()), ossafe_fs_switch),
 		new Setting_Option("Volume Multiplier: ",string(global.volnum)+"x",volume_changer),
 		new Setting_Option("Low detail mode: ",boolstr(global.ldm), ldm),
-		new Setting_Option("FPS: ",fps,scr_fps_handler)
+		new Setting_Option("FPS: ",game_get_speed(gamespeed_fps),scr_fps_handler)
 	]
 	return setts
 }

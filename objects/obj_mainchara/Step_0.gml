@@ -2,17 +2,6 @@ if !visible {
 	exit
 }
 if global.interacted_c {
-	exit
-	if inventory_state == Inventory_State.off {
-		inventory_state = Inventory_State.active_firstchoice
-		if inventory_state == Inventory_State.active_firstchoice {
-			snd_play(snd_menu_move,1.2)
-		}
-	}
-	else {
-		inventory_state = Inventory_State.off
-		global.canmove = true
-	}
 }
 if inventory_state {
 	global.canmove = false
@@ -24,10 +13,10 @@ if inventory_state {
 if !global.flag[Flag.On_Battle] {
 	
 	if global.flag[Flag.Player_Running] {
-		sp = 4
+		sp = 4 / framescale
 	}
 	else {
-		sp = 3 
+		sp = 3 / framescale
 	}
 	if global.canmove {
 		if floor(image_index) == 1 || floor(image_index) == 3{
@@ -52,14 +41,14 @@ if !global.flag[Flag.On_Battle] {
 			}
 			if global.a_held {
 				
-				x -= sp / framescale
-				image_speed = floor(sp / (global.deltatime * 2)) 
+				x -= sp 
+				image_speed = floor(sp / 2)
 				dir = Left
 				previnp = dir
 				if !noclip
 					if place_meeting(x - 1,y,obj_wall) {
 			
-						x += sp / framescale
+						x += sp 
 						previnp = noone
 						global.a_held = false
 					}
@@ -67,42 +56,42 @@ if !global.flag[Flag.On_Battle] {
 			}
 			
 			else if global.d_held {
-				x += sp / framescale
-				image_speed = floor(sp / (global.deltatime * 2)) 
+				x += sp
+				image_speed = floor(sp / 2)
 				dir = Right
 				previnp = dir
 				if !noclip
 					if place_meeting(x + 1,y,obj_wall) {
-						x -= sp / framescale
+						x -= sp
 						previnp = noone
 						global.d_held = false
 					}
 		
 			}
 			if global.w_held {
-				y -= sp / framescale
-				image_speed = floor(sp / (global.deltatime * 2)) 
+				y -= sp 
+				image_speed = floor(sp / 2)
 				dir = Up
 				previnp = dir
 				if !noclip
 					if place_meeting(x,y - 1,obj_wall) {
 			
-						y += sp / framescale
+						y += sp 
 						previnp = noone
 						global.w_held = false
 					}
 		
 			}
 			else if global.s_held {
-				y += sp / framescale
-				image_speed = floor(sp / (global.deltatime * 2)) 
+				y += sp 
+				image_speed = floor(sp / 2)
 				dir = Down
 				previnp = dir
 				
 				if !noclip
 					if place_meeting(x,y + 1,obj_wall) {
 			
-						y -= sp / framescale
+						y -= sp 
 						previnp = noone
 						global.s_held = false
 					}

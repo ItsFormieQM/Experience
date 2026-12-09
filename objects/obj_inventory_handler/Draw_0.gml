@@ -43,7 +43,6 @@ if astate {
 			(((84+(first_menu_i*18))*2) + sprite_get_height(spr_small_heart))+cy,
 			1,
 			1,
-		
 			0,
 			c_white,
 			1
@@ -114,7 +113,22 @@ if astate {
 				}
 				break
 			case Pause_Options.STAT:
-				
+				break
+			case Pause_Options.CELL:
+				break
+			case Pause_Options.SETT:
+				xer = 550	
+				draw_set_colour(c_white)
+				draw_rectangle(95*2+cx,16*2+cy,xer+cx,465+cy,false)
+				draw_set_colour(c_black)
+				draw_rectangle(98*2+cx,19*2+cy,(xer-6)+cx,459+cy,false)
+				draw_set_colour(c_white)
+				for (var i = 0; i < len(setts); i++) {
+					
+					draw_text(98*2+cx+50,(19*2+cy+20)+(i*30),setts[i].name +string(is_method(setts[i].state) ? method_call(setts[i].state) : setts[i].state))
+					
+				}
+				break
 			default:
 				break
 		}

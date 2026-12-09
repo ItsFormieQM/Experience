@@ -64,6 +64,9 @@ if astate {
 						break
 					}
 					exit
+				case Pause_Options.SETT:
+					settindex = 0
+					break
 				default:
 					break
 			}
@@ -110,6 +113,7 @@ if astate {
 				}
 			}
 			if global.interacted {
+				
 				if itemselop {
 					switch itemop {
 						case Pause_ItemOptions.USE:
@@ -167,6 +171,9 @@ if astate {
 					snd_play(snd_select,1.2)
 				}
 			}
+		}
+		else if othermenu == Pause_Options.SETT {
+			
 		}
 	}
 }
