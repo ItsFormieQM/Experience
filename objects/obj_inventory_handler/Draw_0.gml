@@ -123,9 +123,19 @@ if astate {
 				draw_set_colour(c_black)
 				draw_rectangle(98*2+cx,19*2+cy,(xer-6)+cx,459+cy,false)
 				draw_set_colour(c_white)
+				draw_set_font(fnt_main_battletxt_small)
 				for (var i = 0; i < len(setts); i++) {
 					
-					draw_text(98*2+cx+50,(19*2+cy+20)+(i*30),setts[i].name +string(is_method(setts[i].state) ? method_call(setts[i].state) : setts[i].state))
+					draw_text_ext_transformed(
+						98*2+cx+50,
+						(19*2+cy+20)+(i*30),
+						setts[i].name +string(is_method(setts[i].state) ? method_call(setts[i].state) : setts[i].state),
+						1,
+						999999,
+						1.3,
+						1.3,
+						0
+					)
 					
 				}
 				break
