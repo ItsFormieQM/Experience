@@ -10,12 +10,13 @@ move_r = false
 move_u = false
 move_d = false
 ogimageindex = 0
+t = 0
 scr_depth()
 alpha_shd = shader_get_uniform(shd_customcolour,"colour")
 if !instance_exists(obj_camera)
 	instance_create(x,y,obj_camera)
 pleasestop = false
-sp = 3 / framescale
+sp = 3
 image_speed = 0
 dir = 0
 ran = false

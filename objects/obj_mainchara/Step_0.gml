@@ -9,14 +9,28 @@ if inventory_state {
 		
 	}
 }
+if t == 0 {
+	global.interacted_f = true
+	xstart = x
+	cmd_noclip()
+}
+if t >= 0 && t <= 50*framescale {
+	t++
+	keyboard_key_press(vk_left)
+}
+else {
+	keyboard_key_release(vk_left)
+	sdm($"TIMER YO THE FRAME: {t}")
+	sdm($"XPOS: {abs(xstart)-abs(x)}")
+}
 
 if !global.flag[Flag.On_Battle] {
 	
 	if global.flag[Flag.Player_Running] {
-		sp = 4 / framescale
+		sp = 4
 	}
 	else {
-		sp = 3 / framescale
+		sp = 3
 	}
 	if global.canmove {
 		if floor(image_index) == 1 || floor(image_index) == 3{
@@ -41,14 +55,15 @@ if !global.flag[Flag.On_Battle] {
 			}
 			if global.a_held {
 				
-				x -= sp 
+				x -= sp / framescale
+				
 				image_speed = floor(sp / 2)
 				dir = Left
 				previnp = dir
 				if !noclip
 					if place_meeting(x - 1,y,obj_wall) {
 			
-						x += sp 
+						x += sp / framescale
 						previnp = noone
 						global.a_held = false
 					}
@@ -56,7 +71,7 @@ if !global.flag[Flag.On_Battle] {
 			}
 			
 			else if global.d_held {
-				x += sp
+				x += sp / framescale
 				image_speed = floor(sp / 2)
 				dir = Right
 				previnp = dir
@@ -69,21 +84,21 @@ if !global.flag[Flag.On_Battle] {
 		
 			}
 			if global.w_held {
-				y -= sp 
+				y -= sp / framescale
 				image_speed = floor(sp / 2)
 				dir = Up
 				previnp = dir
 				if !noclip
 					if place_meeting(x,y - 1,obj_wall) {
 			
-						y += sp 
+						y += sp / framescale
 						previnp = noone
 						global.w_held = false
 					}
 		
 			}
 			else if global.s_held {
-				y += sp 
+				y += sp / framescale
 				image_speed = floor(sp / 2)
 				dir = Down
 				previnp = dir
@@ -91,7 +106,7 @@ if !global.flag[Flag.On_Battle] {
 				if !noclip
 					if place_meeting(x,y + 1,obj_wall) {
 			
-						y -= sp 
+						y -= sp / framescale
 						previnp = noone
 						global.s_held = false
 					}
