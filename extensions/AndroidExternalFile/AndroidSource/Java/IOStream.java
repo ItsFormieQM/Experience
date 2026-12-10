@@ -41,7 +41,10 @@ public class IOStream {
         int index = (int) _index;
         return textFiles.get(index).readReal();
     }
-
+    public double game_android_end() {
+        
+        return 1.0;
+    }
     public String file_text_read_string(double _index) {
         int index = (int) _index;
         return textFiles.get(index).readString();
