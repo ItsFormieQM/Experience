@@ -102,7 +102,8 @@ function scr_get_settings() {
 }
 function scr_exclude_settings(structsett) {
 	var excluded = [
-		"Language: ",
+		object_index == obj_inventory_handler ? "Language: ":none,
+		global.osflavor == Mobile ? none:"Fullscreen: ",
 	]
 	for (var i = 0; i < len(structsett); i++) {
 		for (var j = 0; j < len(excluded); j++) {

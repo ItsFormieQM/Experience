@@ -131,7 +131,9 @@ if astate {
 					(19*2+cy+20)+(settindex*30)+(sprite_get_height(spr_small_heart)/2)
 				)
 				for (var i = 0; i < len(setts); i++) {
-					
+					if struct_exists(setts[i],"excluded") {
+						draw_set_colour(c_gray)
+					}
 					draw_text_ext_transformed(
 						98*2+cx+50,
 						(19*2+cy+20)+(i*30),
@@ -142,7 +144,7 @@ if astate {
 						1.3,
 						0
 					)
-					
+					draw_set_colour(c_white)
 				}
 				break
 			default:
