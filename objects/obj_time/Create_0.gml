@@ -1,6 +1,7 @@
 global.fframescale = 1
 global.deltatime = 1
 global.chapter = string(1)
+application_surface_draw_enable(false)
 sdm($"Deltatime: {global.deltatime}")
 timer = 0
 global.is_fs = false
