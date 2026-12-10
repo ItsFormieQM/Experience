@@ -22,7 +22,7 @@ function ossafe_get_fsstate() {
 	if global.osflavor != PC {
 		return true
 	}
-	return window_get_fullscreen()
+	return (window_get_fullscreen())
 }
 function scr_language_switcher(){
 	sdm($"OBJECT: {object_get_name(object_index)}")
@@ -93,10 +93,23 @@ function scr_fps_handler() {
 function scr_get_settings() {
 	var setts = [
 		new Setting_Option("Language: ", scr_translate_enum_lang(global.lang), scr_language_switcher),
-		new Setting_Option("Fullscreen: ", boolstr(ossafe_get_fsstate()), ossafe_fs_switch),
+		new Setting_Option("Fullscreen: ", string_upper(boolstr(ossafe_get_fsstate())), ossafe_fs_switch),
 		new Setting_Option("Volume Multiplier: ",string(global.volnum)+"x",volume_changer),
 		new Setting_Option("Low detail mode: ",boolstr(global.ldm), ldm),
 		new Setting_Option("FPS: ",game_get_speed(gamespeed_fps),scr_fps_handler)
 	]
 	return setts
+}
+function scr_exclude_settings(structsett) {
+	var excluded = [
+		"Language: ",
+	]
+	for (var i = 0; i < len(structsett); i++) {
+		for (var j = 0; j < len(excluded); j++) {
+			if structsett[i].name == excluded[j] {
+				structsett[i].excluded = true
+			}
+		}
+	} 
+	return structsett
 }

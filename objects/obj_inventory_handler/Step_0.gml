@@ -191,9 +191,12 @@ if astate {
 			if global.interacted {
 				
 				if is_callable(setts[settindex].func) {
-					script_execute(setts[settindex].func)
+					if !struct_exists(setts[settindex],"excluded") {
+						script_execute(setts[settindex].func)
+					}
 				}
-				setts = scr_get_settings()
+				setts = scr_exclude_settings(scr_get_settings())
+				
 			}
 		}
 	}

@@ -2,8 +2,8 @@
   "$GMSound":"v2",
   "%Name":"mus_meeting_flower",
   "audioGroupId":{
-    "name":"music",
-    "path":"audiogroups/music",
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
   },
   "bitDepth":1,
   "channelFormat":0,

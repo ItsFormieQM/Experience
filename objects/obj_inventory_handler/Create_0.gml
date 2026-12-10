@@ -10,7 +10,7 @@ itemop = Pause_ItemOptions.USE
 settlen = 0
 settselectopt = false
 settindex = 0
-setts = scr_get_settings()
+setts = scr_exclude_settings(scr_get_settings())
 enum Pause_Options {
 	NOONE = -1,
 	ITEM,

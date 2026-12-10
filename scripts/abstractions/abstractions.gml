@@ -170,7 +170,7 @@ function Setting_Option(_name,_defstate,_scr) constructor {
 	func = _scr
 }
 function boolstr(inp) {
-	return inp ? "true":"false"
+	return bool(inp) ? "true":"false"
 }
 function safe_execute() {
 	
