@@ -12,6 +12,7 @@ if opened_settings {
 		scr_settext("Settings","menu_config_2"),
 		1.5,
 		1.5,
+		
 		0
 	)
 	

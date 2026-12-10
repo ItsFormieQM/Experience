@@ -173,7 +173,28 @@ if astate {
 			}
 		}
 		else if othermenu == Pause_Options.SETT {
-			
+			if global.w_press {
+				settindex--
+				if settindex < 0 {
+					settindex = len(setts)-1
+				}
+				snd_play(snd_menu_move,1.2)
+				
+			}
+			else if global.s_press {
+				settindex++
+				if settindex >= len(setts) {
+					settindex = 0
+				}
+				snd_play(snd_menu_move,1.2)
+			}
+			if global.interacted {
+				
+				if is_callable(setts[settindex].func) {
+					script_execute(setts[settindex].func)
+				}
+				setts = scr_get_settings()
+			}
 		}
 	}
 }

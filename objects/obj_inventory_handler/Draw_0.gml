@@ -117,13 +117,19 @@ if astate {
 			case Pause_Options.CELL:
 				break
 			case Pause_Options.SETT:
-				xer = 550	
+				xer = 600	
 				draw_set_colour(c_white)
 				draw_rectangle(95*2+cx,16*2+cy,xer+cx,465+cy,false)
 				draw_set_colour(c_black)
 				draw_rectangle(98*2+cx,19*2+cy,(xer-6)+cx,459+cy,false)
 				draw_set_colour(c_white)
 				draw_set_font(fnt_main_battletxt_small)
+				draw_sprite(
+					spr_small_heart,
+					0,
+					(98*2+cx+50)-sprite_get_width(spr_small_heart),
+					(19*2+cy+20)+(settindex*30)+(sprite_get_height(spr_small_heart)/2)
+				)
 				for (var i = 0; i < len(setts); i++) {
 					
 					draw_text_ext_transformed(
