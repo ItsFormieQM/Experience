@@ -43,12 +43,14 @@ beginsave = function() {
 	saveman = instance_create(0,0,obj_savemanager)
 }
 successsave = function() {
+	scr_save(0)
 	file_saved = true
 	colour = c_yellow
-	scr_save(0)
+	
 	ran = false
 	snd_play(snd_saved,1.35)
 	snd_play(snd_menu_move,1)
 	saved = true
+	
 }
 layer_add_instance("TECHNICAL",id)

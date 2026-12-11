@@ -92,12 +92,7 @@ public class ExternalFile extends RunnerSocial {
         }
         return result;
     }
-    public static void killapp() {
-        Activity act = RunnerJNILib.CurrentActivity;
-        if (act != null) {
-            act.runOnUiThread(() -> act.finishAndRemoveTask());
-        }
-    }
+    
     public void intent_open_setting(String _message) {
         if (!_message.equals("")) {
             final String message = _message;

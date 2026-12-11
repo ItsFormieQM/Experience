@@ -1,3 +1,4 @@
+global.refreshrate = ceil(display_get_frequency())
 global.fframescale = 1
 global.deltatime = 1
 global.chapter = string(1)
@@ -11,6 +12,7 @@ sdm($"Deltatime: {global.deltatime}")
 timer = 0
 global.is_fs = false
 global.langchoice = Language.en
+
 scr_load_preferences()
 scr_init()
 if global.osflavor != Mobile {

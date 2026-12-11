@@ -8,4 +8,4 @@ with obj_dialogue {
 	depth =-99999999999
 }
 random_set_seed(global.flag[Flag.Game_Seed],true)
-alarm[3] = 30
+alarm[3] = 30*framescale

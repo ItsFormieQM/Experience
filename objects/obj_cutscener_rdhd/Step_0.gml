@@ -66,14 +66,14 @@ if instance_exists(kris_actor) && ran {
 			)
 			cutscene_actor_set_pos(pink_actor,315,220,false)
 			cutscene_walk(pink_actor,Down,0.1,1)
-			cutscene_actor_set_direction(pink_actor,Left)
+			cutscene_actor_set_direction(pink_actor,Right)
 			
 			cutscene_actor_set_pos(kris_actor,0,-85,true)
 			cutscene_walk(kris_actor,Down,1.5,60)
-			cutscene_follow_camera(obj_mainchara_actor,1)
+			//cutscene_follow_camera(obj_mainchara_actor,1)
 			
 			var alarms = 2
-			other.alarm0 = time_source_create(time_source_game,61 * global.deltatime,time_source_units_frames,function() {
+			other.alarm0 = time_source_create(time_source_game,61 * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -81,16 +81,18 @@ if instance_exists(kris_actor) && ran {
 
 				
 			})
-			other.alarm1 = time_source_create(time_source_game,(61 + 60) * global.deltatime,time_source_units_frames,function() {
+			other.alarm1 = time_source_create(time_source_game,(61 + 60) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
+				var pink_actor = cutscene_actor_get_instance(Actors.Pink)
 				var kris_actor = cutscene_get_actor_instance(Actors.Kris)
-				
+				cutscene_move_camera(Left,120,5)
 				cutscene_walk(kris_actor,Left,5,120)
+				cutscene_actor_set_direction(pink_actor,Left)
 				
 			})
-			other.alarm2 = time_source_create(time_source_game,(120 + 60 * 2) * global.deltatime,time_source_units_frames,function() {
+			other.alarm2 = time_source_create(time_source_game,(120 + 60 * 2) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -99,7 +101,7 @@ if instance_exists(kris_actor) && ran {
 				
 				cutscene_actor_show_emotion(kris_actor,Actor_Emotion.ExclamationMark,100)
 			})
-			other.alarm3_1 = time_source_create(time_source_game,(120 + 60 * 3 + 125) * global.deltatime,time_source_units_frames,function() {
+			other.alarm3_1 = time_source_create(time_source_game,(120 + 60 * 3 + 125) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -108,7 +110,7 @@ if instance_exists(kris_actor) && ran {
 				cutscene_walk(pink_actor,Left,1,240)
 				
 			})
-			other.alarm3 = time_source_create(time_source_game,(120 + 60 * 3 + 120) * global.deltatime,time_source_units_frames,function() {
+			other.alarm3 = time_source_create(time_source_game,(120 + 60 * 3 + 120) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -119,7 +121,7 @@ if instance_exists(kris_actor) && ran {
 				
 				
 			})
-			other.alarm4 = time_source_create(time_source_game,((120) + 60 * 3 + 230) * global.deltatime,time_source_units_frames,function() {
+			other.alarm4 = time_source_create(time_source_game,((120) + 60 * 3 + 230) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -128,7 +130,7 @@ if instance_exists(kris_actor) && ran {
 				
 				cutscene_start_dialogue("cutscene_introstart")
 			})
-			other.alarm5 = time_source_create(time_source_game,150 * global.deltatime,time_source_units_frames,function() {
+			other.alarm5 = time_source_create(time_source_game,150 * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -137,7 +139,7 @@ if instance_exists(kris_actor) && ran {
 				
 				
 			})
-			other.alarm6 = time_source_create(time_source_game,150 + 100 * global.deltatime,time_source_units_frames,function() {
+			other.alarm6 = time_source_create(time_source_game,(150 + 100) *framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -145,7 +147,7 @@ if instance_exists(kris_actor) && ran {
 				
 			})
 			
-			other.alarm8 = time_source_create(time_source_game,(30) * global.deltatime,time_source_units_frames,function() {
+			other.alarm8 = time_source_create(time_source_game,(30) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -153,14 +155,14 @@ if instance_exists(kris_actor) && ran {
 				var pink_actor = cutscene_get_actor_instance(Actors.Pink)
 				cutscene_walk(pink_actor,Up,3,100)
 			})
-			other.alarm9 = time_source_create(time_source_game,(30 + 20) * global.deltatime,time_source_units_frames,function() {
+			other.alarm9 = time_source_create(time_source_game,(30 + 20) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
 				var pink_actor = cutscene_get_actor_instance(Actors.Pink)
 				cutscene_actor_set_visibility(pink_actor,false)
 			})
-			other.alarm10 = time_source_create(time_source_game,(30 + 30) * global.deltatime,time_source_units_frames,function() {
+			other.alarm10 = time_source_create(time_source_game,(30 + 30) * framescale,time_source_units_frames,function() {
 				if !global.cutscene {
 					exit
 				}
@@ -221,7 +223,7 @@ if global.cutscene {
 		else if con == 4 {
 			con += 0.1
 			cutscene_follow_camera(kris_actor,0.5)
-			other.alarm[0] = 200
+			other.alarm[0] = 200*framescale
 		}
 	}
 }

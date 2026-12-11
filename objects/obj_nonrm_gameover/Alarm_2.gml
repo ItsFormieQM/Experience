@@ -5,4 +5,4 @@ with darkerSON {
 }
 
 
-alarm[4] = 120
+alarm[4] = 120*framescale

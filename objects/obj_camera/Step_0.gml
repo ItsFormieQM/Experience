@@ -68,7 +68,7 @@ if following && !is_undefined(smoothness) && instance_exists(to_an_object){
 			speed = 0
 		}
 		else {
-			move_towards_point(_target_x,_target_y,smoothness / framescale)
+			move_towards_point(_target_x,_target_y,smoothness)
 		}
 	}
 	

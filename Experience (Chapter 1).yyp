@@ -203,6 +203,7 @@
     {"id":{"name":"obj_fader_menu","path":"objects/obj_fader_menu/obj_fader_menu.yy",},},
     {"id":{"name":"obj_fakebattleheart_intro","path":"objects/obj_fakebattleheart_intro/obj_fakebattleheart_intro.yy",},},
     {"id":{"name":"obj_fightbt_true","path":"objects/obj_fightbt_true/obj_fightbt_true.yy",},},
+    {"id":{"name":"obj_flowerbush","path":"objects/obj_flowerbush/obj_flowerbush.yy",},},
     {"id":{"name":"obj_follow_system","path":"objects/obj_follow_system/obj_follow_system.yy",},},
     {"id":{"name":"obj_frisk_actor","path":"objects/obj_frisk_actor/obj_frisk_actor.yy",},},
     {"id":{"name":"obj_froggit_actor","path":"objects/obj_froggit_actor/obj_froggit_actor.yy",},},

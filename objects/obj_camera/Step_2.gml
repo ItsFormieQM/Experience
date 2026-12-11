@@ -17,7 +17,7 @@ if !global.cutscene && !global.flag[Flag.On_Battle] {
 	var ty = y - (cam_h / 2)
 	tx = clamp(tx,0,room_width - cam_w)
 	ty = clamp(ty,0,room_height - cam_h)
-	camera_set_view_pos(cam,floor(tx),floor(ty))
+	camera_set_view_pos(cam,tx,ty)
 	
 }
 if following && !is_undefined(smoothness){
@@ -47,7 +47,7 @@ if following && !is_undefined(smoothness){
 	var ty = y - (cam_h / 2)
 	tx = clamp(tx,0,room_width - cam_w)
 	ty = clamp(ty,0,room_height - cam_h)
-	camera_set_view_pos(cam,floor(tx),floor(ty))
+	camera_set_view_pos(cam,tx,ty)
 
 			
 }

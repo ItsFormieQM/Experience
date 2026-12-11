@@ -13,7 +13,7 @@ function cutscene_walk(instance, dir, sp, delay) {
 	delay = abs(delay)
 	with instance {
 		switched_sprite = false
-		self.cutscene_walk(dir,sp,delay)
+		self.cutscene_walk(dir,sp,delay*framescale)
 	}
 }
 ///@desc Makes an actor move to somewhere with speed, time, and direction.
@@ -25,7 +25,7 @@ function cutscene_actor_walk(instance, dir, sp, delay) {
 	delay = abs(delay)
 	with instance {
 		switched_sprite = false
-		self.cutscene_walk(dir,sp,delay)
+		self.cutscene_walk(dir,sp,delay*framescale)
 	}
 }
 ///@desc Moves the camera to a specified location.
@@ -34,7 +34,7 @@ function cutscene_actor_walk(instance, dir, sp, delay) {
 ///@param {real} camspeed The speed to move in.
 function cutscene_move_camera(dir, timeinframes, camspeed) {
 	_dir = dir
-	_time = timeinframes * global.deltatime
+	_time = timeinframes * framescale
 	_cs = camspeed
 	with obj_camera {
 		move_cam(other._dir,other._cs,other._time)
@@ -46,7 +46,7 @@ function cutscene_move_camera(dir, timeinframes, camspeed) {
 ///@param {real} smoothness How smooth the camera moves.
 function cutscene_follow_camera(to_an_instance,smoothness) {
 	with obj_camera {
-		follow_cam(to_an_instance,smoothness)
+		follow_cam(to_an_instance,smoothness/framescale)
 	}
 }
 function cutscene_coordinate_follow_camera(_x,_y,smoothness) {
@@ -116,6 +116,7 @@ function cutscene_actor_reset_sprite(actor_handle) {
 ///@param {real} emotion Use the enum Actor_Emotion to set the emotion! The emotion to display.
 ///@param {real} delay The amount of time before destroying the emotion.
 function cutscene_actor_show_emotion(actor_handle,emotion,_delay) {
+	_delay *= framescale
 	var emote = noone
 	switch emotion {
 		case Actor_Emotion.ExclamationMark:
@@ -294,6 +295,7 @@ function cutscene_start_alarm_other(alarmie) {
 	tss(alarmie)
 	ap(other.alarms,alarmie)
 }
+///@desc THIS TIMER IS FRAME SCALED PORTED, PLEASE USE THIS!
 function cutscene_create_timer(delay,_func){
 	var handle = time_source_create(tsg,delay*framescale,tsuf,_func)
 	return handle

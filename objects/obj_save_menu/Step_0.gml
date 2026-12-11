@@ -1,6 +1,7 @@
 if visible {
 	if !lagreduce {
 		values = scr_get_savefile_values()
+		ran = false
 		lagreduce = true
 	}
 	
@@ -24,9 +25,10 @@ if visible {
 			exit
 		}
 		if i == 0 {
-			values = scr_get_savefile_values()
-			successsave()
 			
+			ran = false
+			successsave()
+			values = scr_get_savefile_values()
 			
 		}
 		else if i == 1 {

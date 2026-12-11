@@ -1,4 +1,4 @@
-alarm[0] = 20 * 2
+alarm[0] = 20 * 2 *framescale
 image_speed = 0
 
 msgnum = -1

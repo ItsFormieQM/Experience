@@ -2,43 +2,43 @@ if !global.flag[Flag.On_Battle] {
 	
 	
 	if move_l {
-		x -= sp
+		x -= sp/framescale
 		image_speed = sp / 2
 		dir = Left
 		if !noclip {
-			if place_meeting(x - 1,y,obj_wall) {
-				x += sp
-			}
+			//if place_meeting(x - 1,y,obj_wall) {
+			//	x += sp/framescale
+			//}
 		}
 	}
 	if move_r {
-		x += sp
+		x += sp/framescale
 		image_speed = sp / 2
 		dir = Right
 		if !noclip {
-			if place_meeting(x + 1,y,obj_wall) {
-				x -= sp 
-			}
+			//if place_meeting(x + 1,y,obj_wall) {
+			//	x -= sp /framescale
+			//}
 		}
 	}
 	if move_u {
-		y -= sp
+		y -= sp/framescale
 		image_speed = sp / 2
 		dir = Up
 		if !noclip {
-			if place_meeting(x,y - 1,obj_wall) {
-				y += sp
-			}
+			//if place_meeting(x,y - 1,obj_wall) {
+			//	y += sp/framescale
+			//}
 		}
 	}
 	if move_d {
-		y += sp
+		y += sp/framescale
 		image_speed = sp / 2
 		dir = Down
 		if !noclip {
-			if place_meeting(x,y + 1,obj_wall) {
-				y -= sp	
-			}
+			//if place_meeting(x,y + 1,obj_wall) {
+			//	y -= sp	/framescale
+			//}
 		}
 	}
 	if !switched_sprite {
@@ -57,7 +57,7 @@ if !global.flag[Flag.On_Battle] {
 			}
 		}
 	}
-
+	
 	
 }
 

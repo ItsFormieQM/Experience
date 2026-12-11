@@ -1,6 +1,6 @@
 if image_alpha < 1 {
 	var incrementor = 0.0085
-	image_alpha += incrementor
+	image_alpha += incrementor / framescale
 }
 else {
 	if !ran {
@@ -10,7 +10,7 @@ else {
 }
 if waitfordonity {
 	if !instance_exists(obj_drawer) && ran1 == false{
-		alarm[2] = 70
+		alarm[2] = 70*framescale
 		ran1 = true
 	}
 }

@@ -87,6 +87,9 @@ function scr_fps_handler() {
 	if global.fframescale >= len(fps_list) {
 		global.fframescale = 1
 	}
+	if fps_list[framescale] > global.refreshrate {
+		framescale--
+	}
 	game_set_speed(fps_list[floor(global.fframescale)],gamespeed_fps)
 	scr_save_preferences()
 }
