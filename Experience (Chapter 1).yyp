@@ -187,6 +187,7 @@
     {"id":{"name":"obj_cutscener_test_transp","path":"objects/obj_cutscener_test_transp/obj_cutscener_test_transp.yy",},},
     {"id":{"name":"obj_damage_writer","path":"objects/obj_damage_writer/obj_damage_writer.yy",},},
     {"id":{"name":"obj_debug_battle_tester","path":"objects/obj_debug_battle_tester/obj_debug_battle_tester.yy",},},
+    {"id":{"name":"obj_debug_room_manager","path":"objects/obj_debug_room_manager/obj_debug_room_manager.yy",},},
     {"id":{"name":"obj_deped_hallway_down","path":"objects/obj_deped_hallway_down/obj_deped_hallway_down.yy",},},
     {"id":{"name":"obj_dialogue","path":"objects/obj_dialogue/obj_dialogue.yy",},},
     {"id":{"name":"obj_door_warp","path":"objects/obj_door_warp/obj_door_warp.yy",},},
