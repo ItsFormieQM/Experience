@@ -30,15 +30,15 @@ if instance_exists(kris_actor) && ran {
 			
 			cutscene_actor_set_pos(kris_actor,1184,320,false)
 			
-			other.alarm0 = time_source_create(time_source_game,20,time_source_units_frames,function() {
+			other.alarm0 = cutscene_create_timer(20,function() {
 				var kris_actor = cutscene_get_actor_instance(Actors.Kris)
 				cutscene_walk(kris_actor,Left,1,80)
 			})
-			other.alarm1 = time_source_create(time_source_game,20 + 200,time_source_units_frames,function() {
+			other.alarm1 = cutscene_create_timer(20 + 200,function() {
 				var kris_actor = cutscene_get_actor_instance(Actors.Kris)
 				cutscene_follow_camera(obj_cutscener_krishouse_intro,0.6)
 			})
-			other.alarm2 = time_source_create(time_source_game,20 + 300,time_source_units_frames,function() {
+			other.alarm2 = cutscene_create_timer(20 + 300,function() {
 				var kris_actor = cutscene_get_actor_instance(Actors.Kris)
 				cutscene_unfollow_camera()
 				cmd_dialogue_play("kris_home_intro_1")
@@ -49,12 +49,12 @@ if instance_exists(kris_actor) && ran {
 				}
 				//cutscene_real_set_pos(kris_actor,1184,320,false)
 			})
-			other.alarm3 = time_source_create(time_source_game,60,time_source_units_frames,function() {
+			other.alarm3 = cutscene_create_timer(60,function() {
 				
 				
 				cutscene_follow_camera(obj_mainchara_actor,0.5)
 			})
-			other.alarm4 = time_source_create(time_source_game,60 + 120,time_source_units_frames,function() {
+			other.alarm4 = cutscene_create_timer(60 + 120,function() {
 				
 				cutscene_unfollow_camera()
 				con = 2

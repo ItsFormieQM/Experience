@@ -295,7 +295,7 @@ function cutscene_start_alarm_other(alarmie) {
 	ap(other.alarms,alarmie)
 }
 function cutscene_create_timer(delay,_func){
-	var handle = time_source_create(tsg,delay,tsuf,_func)
+	var handle = time_source_create(tsg,delay*framescale,tsuf,_func)
 	return handle
 }
 enum Actor_Emotion {

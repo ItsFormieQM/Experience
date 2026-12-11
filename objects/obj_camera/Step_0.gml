@@ -3,20 +3,20 @@ if global.cutscene {
 }
 if cammoving {
 	if move_l {
-		x -= sp
+		x -= sp / framescale
 		
 	}
 	if move_r {
-		x += sp 
+		x += sp / framescale
 		
 	}
 	if move_u {
-		y -= sp
+		y -= sp / framescale
 		
 	}
 	if move_d {
 		
-		y += sp
+		y += sp / framescale
 		
 	}
 	
@@ -68,7 +68,7 @@ if following && !is_undefined(smoothness) && instance_exists(to_an_object){
 			speed = 0
 		}
 		else {
-			move_towards_point(_target_x,_target_y,smoothness / global.deltatime)
+			move_towards_point(_target_x,_target_y,smoothness / framescale)
 		}
 	}
 	

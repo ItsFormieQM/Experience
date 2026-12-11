@@ -27,12 +27,12 @@ if instance_exists(kris_actor) && ran {
 		executed = true
 		
 		with obj_cutscene_controller {
-			other.alarm0 = time_source_create(time_source_game,120,time_source_units_frames,function() {
+			other.alarm0 = cutscene_create_timer(120,function() {
 				snd_play(snd_ran,1.2)
 				
-				sdm("called")
+			
 			})
-			var alarm1 = time_source_create(time_source_global,120 + 150,time_source_units_frames,function() {
+			var alarm1 = cutscene_create_timer(120 + 150,function() {
 				con = 1
 				cmd_warp(room_kris_house_entry,-1)
 			})
