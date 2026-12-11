@@ -24,6 +24,7 @@ if visible {
 			exit
 		}
 		if i == 0 {
+			values = scr_get_savefile_values()
 			successsave()
 			
 			

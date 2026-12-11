@@ -9,7 +9,7 @@ function scr_init(){
 	global.battlegroup = 0
 	global.save_index = 0
 	global.lang = Language.en
-	cmd_volume_set(0)
+	//cmd_volume_set(0)
 	
 	#macro framescale global.fframescale
 	var rm = room_first 

@@ -77,7 +77,7 @@ if !global.flag[Flag.On_Battle] {
 				previnp = dir
 				if !noclip
 					if place_meeting(x + 1,y,obj_wall) {
-						x -= sp
+						x -= sp  / framescale
 						previnp = noone
 						global.d_held = false
 					}
