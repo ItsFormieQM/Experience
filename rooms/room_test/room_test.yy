@@ -11,7 +11,6 @@
     {"name":"inst_6E1C8F30","path":"rooms/room_test/room_test.yy",},
     {"name":"inst_2A87361C","path":"rooms/room_test/room_test.yy",},
     {"name":"inst_72F3A4FA","path":"rooms/room_test/room_test.yy",},
-    {"name":"inst_75F570B9","path":"rooms/room_test/room_test.yy",},
     {"name":"inst_5C090150","path":"rooms/room_test/room_test.yy",},
     {"name":"inst_4E50483C","path":"rooms/room_test/room_test.yy",},
     {"name":"inst_2DD9A7EB","path":"rooms/room_test/room_test.yy",},
@@ -63,7 +62,6 @@
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_interactable_controller","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"propertyId":{"name":"open_sound","path":"objects/obj_interactable_controller/obj_interactable_controller.yy",},"resource":{"name":"snd_none","path":"sounds/snd_none/snd_none.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"snd_none",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":256.0,"y":96.0,},
         {"$GMRInstance":"v4","%Name":"inst_39ACE282","colour":4294967295,"frozen":false,"hasCreationCode":true,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_39ACE282","objectId":{"name":"obj_rev_chest","path":"objects/obj_rev_chest/obj_rev_chest.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":384.0,"y":96.0,},
-        {"$GMRInstance":"v4","%Name":"inst_75F570B9","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_75F570B9","objectId":{"name":"obj_bag","path":"objects/obj_bag/obj_bag.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":624.0,"y":0.0,},
         {"$GMRInstance":"v4","%Name":"inst_219162F6","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_219162F6","objectId":{"name":"obj_savepoint","path":"objects/obj_savepoint/obj_savepoint.yy",},"properties":[
             {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_savepoint","path":"objects/obj_savepoint/obj_savepoint.yy",},"propertyId":{"name":"empty","path":"objects/obj_savepoint/obj_savepoint.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
           ],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":315.0,"y":93.0,},

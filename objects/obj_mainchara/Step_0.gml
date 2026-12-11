@@ -9,20 +9,20 @@ if inventory_state {
 		
 	}
 }
-if t == 0 {
-	global.interacted_f = true
-	xstart = x
-	cmd_noclip()
-}
-if t >= 0 && t <= 50*framescale {
-	t++
-	keyboard_key_press(vk_left)
-}
-else {
-	keyboard_key_release(vk_left)
-	sdm($"TIMER YO THE FRAME: {t}")
-	sdm($"XPOS: {abs(xstart)-abs(x)}")
-}
+//if t == 0 {
+//	global.interacted_f = true
+//	xstart = x
+//	cmd_noclip()
+//}
+//if t >= 0 && t <= 50*framescale {
+//	t++
+//	keyboard_key_press(vk_left)
+//}
+//else {
+//	keyboard_key_release(vk_left)
+//	sdm($"TIMER YO THE FRAME: {t}")
+//	sdm($"XPOS: {abs(xstart)-abs(x)}")
+//}
 
 if !global.flag[Flag.On_Battle] {
 	
