@@ -1,5 +1,5 @@
 if image_alpha > 0 {
-	image_alpha -= incrementor
+	image_alpha -= incrementor/framescale
 }
 
 
