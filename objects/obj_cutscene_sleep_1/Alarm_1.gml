@@ -3,11 +3,11 @@ with obj_fader_menu {
 	incrementor = 0.01
 	new_mus_fade(other.song[0],70,0)
 }
-var alarm1 = time_source_create(time_source_game,135,time_source_units_frames,function(){
+var alarm1 = time_source_create(time_source_game,135*framescale,time_source_units_frames,function(){
 	var kris = cutscene_get_actor_instance(Actors.Kris)
 	cutscene_walk(kris,Left,2,45)
 	with obj_cutscene_sleep_1 {
-		alarm[0] = 65
+		alarm[0] = 65*framescale
 		
 	}
 })

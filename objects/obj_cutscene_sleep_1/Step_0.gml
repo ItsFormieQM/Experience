@@ -40,7 +40,7 @@ if global.cutscene {
 		}
 		else if con == 1 {
 			con = 1.1
-			other.alarm[1] = 120
+			other.alarm[1] = 120*framescale
 		}
 		else if con == 1.1 {
 			if i_exists(obj_fader_menu) {
