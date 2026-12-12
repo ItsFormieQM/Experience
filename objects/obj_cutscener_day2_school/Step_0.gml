@@ -111,7 +111,7 @@ with obj_cutscene_controller {
 			global.choice = -1
 			snd_play(mus_patchubun,1.5)
 			global.msg[0] = "#t009#fnt001^002#F006#E020* I see Kris..."
-			global.msg[1] = "#t009#fnt001^002#F006#E026* Well me. ^/*I've just been doing^/  random sidequests upstairs."
+			global.msg[1] = "#t009#fnt001^002#F006#E026* Well me. ^/* I've just been doing^/  random shit upstairs."
 			scr_susieface_offset()
 			instance_create(0,0,obj_drawer)
 		}
