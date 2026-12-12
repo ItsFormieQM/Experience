@@ -26,6 +26,17 @@ for (var i = 1; i <= string_length(test_string); i++) {
 			i++
 			continue
 		}
+		else if char_1 == "|" {
+			_y -= string_height(char) * scale + 14
+			
+			i++
+			continue
+		}
+		else if char_1 == "\\" {
+			_y += string_height(char) * scale + 14
+			i++
+			continue
+		}
 		else if char_1 == "Y" {
 			draw_set_colour(c_yellow)
 			i++

@@ -1,10 +1,4 @@
-if global.interacted {
-	instance_destroy()
-	instance_destroy(obj_drawer)
-	global.interacted = false
-	global.choice = index
-	exit
-}
+
 if global.interacted_x {
 	sdm("CHOICER IS INSTA")
 }
@@ -58,8 +52,16 @@ if stopit {
 			index += 2
 		}
 	}
-	
+	index = clamp(index,0,len(choice_pos_map)-1)
 	myx = choice_pos_map[index].x_pos
 	myy = choice_pos_map[index].y_pos
 	
+}
+if global.interacted {
+	instance_destroy()
+	instance_destroy(obj_drawer)
+	global.interacted = false
+	index = clamp(index,0,len(choice_pos_map)-1)
+	global.choice = index
+	exit
 }

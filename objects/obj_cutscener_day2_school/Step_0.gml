@@ -77,7 +77,7 @@ with obj_cutscene_controller {
 			cutscene_walk(susie,Left,7,100)
 			cutscene_move_camera(Left,83,12)
 		})
-		var alarm2 = cutscene_create_timer(60+83,function(){
+		var alarm2 = cutscene_create_timer(75+84,function(){
 			global.msg[0] = "#t009#fnt001^002#F006#E007* Kris!?"
 			scr_susieface_offset()
 			instance_create(0,0,obj_drawer)
@@ -87,7 +87,7 @@ with obj_cutscene_controller {
 	}
 	else if con == 2 {
 		con +=0.1
-		var alarm1 = cutscene_create_timer(100,function(){
+		var alarm1 = cutscene_create_timer(85,function(){
 			var susie = cutscene_get_actor_instance(Actors.Susie)
 			cutscene_actor_set_sprite(susie,spr_susie_confused,0)
 			with susie {
@@ -95,7 +95,32 @@ with obj_cutscene_controller {
 				image_speed = 1
 			}
 		})
+		var alarm2 = cutscene_create_timer(85+30,function(){
+			global.msg[0] = "#t009#fnt001^002#F006#E035* Wait, ^020^002Kris."
+			global.msg[1] = "#t009#fnt001^002#F006#E010* What brings you here at^/  school anyway?"
+			global.msg[2] = "#F009#E000$C   Just^/_cruising       ^|         School^/_________________________Matters /E"
+			scr_susieface_offset()
+			
+			instance_create(0,0,obj_drawer)
+		})
 		cutscene_start_alarm_other(alarm1)
+		cutscene_start_alarm_other(alarm2)
+	}
+	else if con == 3 {
+		if global.choice == 0 {
+			global.choice = -1
+			snd_play(mus_patchubun,1.5)
+			global.msg[0] = "#t009#fnt001^002#F006#E020* I see Kris..."
+			global.msg[1] = "#t009#fnt001^002#F006#E026* Well me. ^/*I've just been doing^/  random sidequests upstairs."
+			scr_susieface_offset()
+			instance_create(0,0,obj_drawer)
+		}
+		else if global.choice == 1{
+			global.choice = -1
+			snd_play(snd_break2,1.2)
+		}
+		con += 0.1
 	}
 }
+
 visible = !global.cutscene

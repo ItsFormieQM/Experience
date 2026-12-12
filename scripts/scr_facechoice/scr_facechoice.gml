@@ -14,9 +14,13 @@ function scr_facechoice(choice){
 		flowey,
 		susie,
 		ralsei,
-		susie_bangs
+		susie_bangs,
+		nope,
 	}
 	switch choice {
+		case facechoice.nope:
+			global.facechoice = noone
+			break
 		case facechoice.toriel: // toriel
 			global.facechoice = obj_toriel_face_dialogue
 			break
@@ -49,7 +53,7 @@ function scr_susieface_offset() {
 	for (var i = 0; i < array_length(global.msg); i++) {
 		global.xx_offset[i] = finalx - 32
 		global.yy_offset[i] = finaly
-		global.xx_offset_spriter[i] =( 35 + (sprite_get_width(spr_susie_bangs_face) / 3)) - 3
+		global.xx_offset_spriter[i] =( 35 + (sprite_get_width(spr_susie_bangs_face) / 3)) + 7
 		global.yy_offset_spriter[i] = (175 * 2) - 6
 	}
 }
