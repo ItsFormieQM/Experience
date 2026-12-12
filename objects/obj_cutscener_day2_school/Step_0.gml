@@ -19,37 +19,83 @@ if spawned {
 if instance_exists(kris_actor) && ran {
 	
 	if !executed {
-		executed = true
-		var alarm1 = cutscene_create_timer(65,function(){
-			var kris = cutscene_get_actor_instance(Actors.Kris)
-			cutscene_walk(kris,Up,2,85)
-		})
-		var alarm2 = cutscene_create_timer(65+115,function(){
-			var kris = cutscene_get_actor_instance(Actors.Kris)
-			cutscene_actor_set_direction(kris,Right)
+		con = obj_cutscene_controller.con
+		if con == 0 {
+			con+=0.1
+			executed = true
+			var alarm1 = cutscene_create_timer(65,function(){
+				var kris = cutscene_get_actor_instance(Actors.Kris)
+				cutscene_walk(kris,Up,2,85)
+			})
+			var alarm2 = cutscene_create_timer(65+115,function(){
+				var kris = cutscene_get_actor_instance(Actors.Kris)
+				cutscene_actor_set_direction(kris,Right)
 			
-		})
-		var alarm3 = cutscene_create_timer(65+115+60,function(){
-			cutscene_move_camera(Right,150,7)
+			})
+			var alarm3 = cutscene_create_timer(65+115+60,function(){
+				cutscene_move_camera(Right,150,7)
 			
-		})
-		var alarm4 = cutscene_create_timer(65+115+60+120,function(){
-			var kris = cutscene_get_actor_instance(Actors.Kris)
-			var susie = cutscene_actor_create(obj_susie_actor,2112,kris.y-8)
-			cutscene_walk(susie,Left,3,120)
+			})
+			var alarm4 = cutscene_create_timer(65+115+60+120,function(){
+				var kris = cutscene_get_actor_instance(Actors.Kris)
+				var susie = cutscene_actor_create(obj_susie_actor,2000,kris.y-8)
+				cutscene_walk(susie,Left,3,120)
 			
-		})
-		cutscene_start_alarm(alarm1)
-		cutscene_start_alarm(alarm2)
-		cutscene_start_alarm(alarm3)
-		cutscene_start_alarm(alarm4)
+			})
+			var alarm5 = cutscene_create_timer(65+115+60+120+121,function(){
+				var kris = cutscene_get_actor_instance(Actors.Kris)
+				var susie = cutscene_get_actor_instance(Actors.Susie)
+				cutscene_actor_show_emotion(susie,Actor_Emotion.ExclamationMark,60)
+			
+			})
+			var alarm6 = cutscene_create_timer(65+115+60+120+121+80,function(){
+				//var kris = cutscene_get_actor_instance(Actors.Kris)
+				//var susie = cutscene_actor_create(obj_susie_actor,2000,kris.y-8)
+				global.msg[0] = "#t009#fnt001^002#F006#E000* Hey, ^020^002is that...?"
+				scr_susieface_offset()
+				instance_create(0,0,obj_drawer)
+			
+			})
+			cutscene_start_alarm(alarm1)
+			cutscene_start_alarm(alarm2)
+			cutscene_start_alarm(alarm3)
+			cutscene_start_alarm(alarm4)
+			cutscene_start_alarm(alarm5)
+			cutscene_start_alarm(alarm6)
+		}
+		
 	}
 	
 }
 with obj_cutscene_controller {
 	if con == 1 {
 		con+=0.1
-		other.alarm[0] = 1
+		
+		
+		var alarm1 = cutscene_create_timer(75,function(){
+			var susie = cutscene_get_actor_instance(Actors.Susie)
+			cutscene_walk(susie,Left,7,100)
+			cutscene_move_camera(Left,83,12)
+		})
+		var alarm2 = cutscene_create_timer(60+83,function(){
+			global.msg[0] = "#t009#fnt001^002#F006#E007* Kris!?"
+			scr_susieface_offset()
+			instance_create(0,0,obj_drawer)
+		})
+		cutscene_start_alarm_other(alarm1)
+		cutscene_start_alarm_other(alarm2)
+	}
+	else if con == 2 {
+		con +=0.1
+		var alarm1 = cutscene_create_timer(100,function(){
+			var susie = cutscene_get_actor_instance(Actors.Susie)
+			cutscene_actor_set_sprite(susie,spr_susie_confused,0)
+			with susie {
+				onetimeanim = false
+				image_speed = 1
+			}
+		})
+		cutscene_start_alarm_other(alarm1)
 	}
 }
 visible = !global.cutscene

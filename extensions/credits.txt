@@ -1,0 +1,1 @@
+This extension was made by Korean developer Corin Choi to allow GameMaker to talk to the Android Storage Framework, which is a requirement to do file operations outside of the sandbox. Link: https://marketplace.gamemaker.io/assets/10140/android-external-file-control
