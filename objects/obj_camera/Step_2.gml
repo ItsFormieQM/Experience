@@ -15,8 +15,11 @@ if !global.cutscene && !global.flag[Flag.On_Battle] {
 	var cam_y = camera_get_view_y(cam)
 	var tx = x - (cam_w / 2)
 	var ty = y - (cam_h / 2)
+	//x = clamp(x,0,room_width - cam_w)
+	//y = clamp(y,0,room_height - cam_h)
 	tx = clamp(tx,0,room_width - cam_w)
 	ty = clamp(ty,0,room_height - cam_h)
+	
 	camera_set_view_pos(cam,tx,ty)
 	
 }

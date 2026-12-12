@@ -10,14 +10,18 @@ function cmd_instance_create(obj = noone, _x = 0, _y = 0, rp = 1,vars = {}){
 			_y = real(_y)
 		}
 		if obj == noone {
+			sdm("fail")
 			return -1
 		}
-		obj = asset_get_index(obj)
+		sdm(obj)
+		obj = asset_get_index(string_trim(obj))
+		sdm(obj)
 		if obj == -1 {
+			sdm("fail")
 			return -1
 		}
 		
-		repeat floor(rp) {
+		repeat rp {
 			var handle = instance_create(_x,_y,obj,vars,false,true)
 		}
 	}

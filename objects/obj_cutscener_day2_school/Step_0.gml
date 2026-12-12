@@ -22,9 +22,27 @@ if instance_exists(kris_actor) && ran {
 		executed = true
 		var alarm1 = cutscene_create_timer(65,function(){
 			var kris = cutscene_get_actor_instance(Actors.Kris)
-			cutscene_walk(kris,Up,2,80)
+			cutscene_walk(kris,Up,2,85)
+		})
+		var alarm2 = cutscene_create_timer(65+115,function(){
+			var kris = cutscene_get_actor_instance(Actors.Kris)
+			cutscene_actor_set_direction(kris,Right)
+			
+		})
+		var alarm3 = cutscene_create_timer(65+115+60,function(){
+			cutscene_move_camera(Right,150,7)
+			
+		})
+		var alarm4 = cutscene_create_timer(65+115+60+120,function(){
+			var kris = cutscene_get_actor_instance(Actors.Kris)
+			var susie = cutscene_actor_create(obj_susie_actor,2112,kris.y-8)
+			cutscene_walk(susie,Left,3,120)
+			
 		})
 		cutscene_start_alarm(alarm1)
+		cutscene_start_alarm(alarm2)
+		cutscene_start_alarm(alarm3)
+		cutscene_start_alarm(alarm4)
 	}
 	
 }

@@ -8,6 +8,6 @@ with obj_mainchara {
 	x = 1277
 	y = 224
 }
-
+spawned = true
 mus_fade(60,0)
 song = []
