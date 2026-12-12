@@ -1,4 +1,4 @@
-awards = [
+wwawards = [
 	new Item(
 		"Random Substance",
 		[

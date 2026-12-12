@@ -25,6 +25,6 @@ if place_meeting(x,y,obj_mainchara) {
 			
 		}
 		global.choice = -2
-		alarm[0] = 210
+		alarm[0] = 210*framescale
 	}
 }
