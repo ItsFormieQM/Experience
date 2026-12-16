@@ -10,7 +10,7 @@ function scr_init(){
 	global.save_index = 0
 	global.lang = Language.en
 	//cmd_volume_set(0)
-	
+	global.on_sidequest = false
 	#macro framescale global.fframescale
 	var rm = room_first 
 	while rm != -1 {

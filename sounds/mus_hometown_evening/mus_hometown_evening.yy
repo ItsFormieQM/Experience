@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"mus_hometown",
+  "%Name":"mus_hometown_evening",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":139.04764,
+  "duration":113.14286,
   "exportDir":"",
-  "name":"mus_hometown",
+  "name":"mus_hometown_evening",
   "parent":{
     "name":"Experience (Chapter 1)",
     "path":"Experience (Chapter 1).yyp",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mus_hometown.ogg",
+  "soundFile":"mus_hometown_evening.ogg",
   "volume":1.0,
 }
