@@ -30,8 +30,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_bush",
-    "path":"sprites/spr_bush/spr_bush.yy",
+    "name":"spr_bush_pot",
+    "path":"sprites/spr_bush_pot/spr_bush_pot.yy",
   },
   "spriteMaskId":null,
   "visible":true,

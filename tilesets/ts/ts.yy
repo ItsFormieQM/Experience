@@ -8,7 +8,7 @@
     "TileSerialiseData":[],
   },
   "name":"ts",
-  "out_columns":3,
+  "out_columns":5,
   "out_tilehborder":2,
   "out_tilevborder":2,
   "parent":{
@@ -18,8 +18,8 @@
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
   "spriteId":{
-    "name":"spr_tile",
-    "path":"sprites/spr_tile/spr_tile.yy",
+    "name":"spr_defaulttile",
+    "path":"sprites/spr_defaulttile/spr_defaulttile.yy",
   },
   "spriteNoExport":false,
   "textureGroupId":{
@@ -34,5 +34,5 @@
   "tileWidth":32,
   "tilexoff":0,
   "tileyoff":0,
-  "tile_count":9,
+  "tile_count":24,
 }
