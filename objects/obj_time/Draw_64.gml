@@ -9,3 +9,6 @@ draw_text(0,60,$"FRAMESCALE: {framescale}")
 //draw_text(0,72,$"DRAWER NUM: {instance_number(obj_drawer)}")
 draw_set_font(oldfnt)
 draw_set_colour(oldcol)
+if sactive {
+	
+}

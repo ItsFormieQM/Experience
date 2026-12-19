@@ -12,7 +12,7 @@ sdm($"Deltatime: {global.deltatime}")
 timer = 0
 global.is_fs = false
 global.langchoice = Language.en
-
+sactive = false
 scr_load_preferences()
 scr_init()
 if global.osflavor != Mobile {

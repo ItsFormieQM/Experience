@@ -422,6 +422,7 @@
     {"id":{"name":"scr_init","path":"scripts/scr_init/scr_init.yy",},},
     {"id":{"name":"scr_is_offensive","path":"scripts/scr_is_offensive/scr_is_offensive.yy",},},
     {"id":{"name":"scr_isdebug","path":"scripts/scr_isdebug/scr_isdebug.yy",},},
+    {"id":{"name":"scr_item_dialogue","path":"scripts/scr_item_dialogue/scr_item_dialogue.yy",},},
     {"id":{"name":"scr_item_effects","path":"scripts/scr_item_effects/scr_item_effects.yy",},},
     {"id":{"name":"scr_load_audio_external","path":"scripts/scr_load_audio_external/scr_load_audio_external.yy",},},
     {"id":{"name":"scr_load","path":"scripts/scr_load/scr_load.yy",},},
